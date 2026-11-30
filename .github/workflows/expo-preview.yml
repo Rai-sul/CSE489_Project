@@ -28,7 +28,7 @@ jobs:
           cache-dependency-path: Client/CarPoolApp/package-lock.json
 
       - name: Setup Expo
-        uses: expo/expo-github-action@v8
+        uses: expo/expo-github-action@v9
         with:
           expo-version: latest
           token: ${{ secrets.EXPO_TOKEN }}
