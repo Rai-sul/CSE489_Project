@@ -1,0 +1,183 @@
+% =====================================================================
+%  RidePool -- System Architecture Diagram
+%  Clients, the Express API and its layers, Supabase, and the external
+%  services, with the traffic between them.
+%  Standalone TikZ figure; pixel-like units match the SVG beside it.
+%
+%  To use it inside your report, copy everything between "BEGIN FIGURE"
+%  and "END FIGURE" and keep the preamble lines marked (*).
+% =====================================================================
+\documentclass[border=4pt]{standalone}
+
+\usepackage[T1]{fontenc}          % (*)
+\usepackage{tikz}                 % (*)
+\usetikzlibrary{arrows.meta}      % (*)
+\usepackage{xcolor}               % (*)
+
+% ---- (*) palette: taken from the RidePool design tokens -------------
+\definecolor{archa}{HTML}{FFFFFF}
+\definecolor{archb}{HTML}{EFF6FF}
+\definecolor{archc}{HTML}{2563EB}
+\definecolor{archd}{HTML}{111827}
+\definecolor{arche}{HTML}{6B7280}
+\definecolor{archf}{HTML}{FFFBEB}
+\definecolor{archg}{HTML}{B45309}
+\definecolor{archh}{HTML}{F3F4F6}
+\definecolor{archi}{HTML}{374151}
+\definecolor{archj}{HTML}{9CA3AF}
+\definecolor{archk}{HTML}{F9FAFB}
+\definecolor{archl}{HTML}{D1FAE5}
+\definecolor{archm}{HTML}{059669}
+
+\begin{document}
+% ============================ BEGIN FIGURE ===========================
+\begin{tikzpicture}[x=0.0115cm, y=-0.0115cm]
+\fill[archa] (120,60) rectangle (440,180);
+\fill[archb] (120,60) rectangle (440,88);
+\draw[draw=archc, line width=0.3pt] (120,88) -- (440,88);
+\draw[draw=archc, line width=0.48pt] (120,60) rectangle (440,180);
+\node[anchor=base west, inner sep=0pt, font=\fontsize{4.58}{5.50}\selectfont\bfseries, text=archd] at (136,80) {CarPoolApp $\cdot$ rider app};
+\node[anchor=base west, inner sep=0pt, font=\fontsize{3.93}{4.71}\selectfont, text=archd] at (136,108) {Expo 54 $\cdot$ React Native 0.81 $\cdot$ Android};
+\node[anchor=base west, inner sep=0pt, font=\fontsize{3.93}{4.71}\selectfont, text=archd] at (136,128) {Expo Router $\cdot$ Zustand $\cdot$ NativeWind};
+\node[anchor=base west, inner sep=0pt, font=\fontsize{3.93}{4.71}\selectfont, text=archd] at (136,148) {react-native-maps (Google provider)};
+\node[anchor=base west, inner sep=0pt, font=\fontsize{3.93}{4.71}\selectfont, text=arche] at (136,168) {car glides on Realtime positions};
+\fill[archa] (520,60) rectangle (840,180);
+\fill[archf] (520,60) rectangle (840,88);
+\draw[draw=archg, line width=0.3pt] (520,88) -- (840,88);
+\draw[draw=archg, line width=0.48pt] (520,60) rectangle (840,180);
+\node[anchor=base west, inner sep=0pt, font=\fontsize{4.58}{5.50}\selectfont\bfseries, text=archd] at (536,80) {DriverApp $\cdot$ driver app};
+\node[anchor=base west, inner sep=0pt, font=\fontsize{3.93}{4.71}\selectfont, text=archd] at (536,108) {Expo 54 $\cdot$ React Native 0.81 $\cdot$ Android};
+\node[anchor=base west, inner sep=0pt, font=\fontsize{3.93}{4.71}\selectfont, text=archd] at (536,128) {foreground-service location task};
+\node[anchor=base west, inner sep=0pt, font=\fontsize{3.93}{4.71}\selectfont, text=archd] at (536,148) {numbered stop pins, no route line};
+\node[anchor=base west, inner sep=0pt, font=\fontsize{3.93}{4.71}\selectfont, text=arche] at (536,168) {navigation handed to Google Maps};
+\fill[archh] (920,88) rectangle (1100,152);
+\draw[draw=arche, line width=0.42pt] (920,88) rectangle (1100,152);
+\node[anchor=base, inner sep=0pt, font=\fontsize{4.25}{5.10}\selectfont\bfseries, text=archd] at (1010,114) {Google Maps app};
+\node[anchor=base, inner sep=0pt, font=\fontsize{3.60}{4.32}\selectfont, text=arche] at (1010,134) {turn-by-turn on the phone};
+\draw[draw=archi, line width=0.42pt, -{Stealth[length=1.5mm,width=1.1mm]}] (840,120) -- (918,120);
+\node[anchor=base, inner sep=0pt, font=\fontsize{3.60}{4.32}\selectfont, text=arche] at (879,112) {deep link};
+\fill[archa] (120,250) rectangle (1100,580);
+\fill[archh] (120,250) rectangle (1100,280);
+\draw[draw=archi, line width=0.3pt] (120,280) -- (1100,280);
+\draw[draw=archi, line width=0.48pt] (120,250) rectangle (1100,580);
+\node[anchor=base west, inner sep=0pt, font=\fontsize{4.58}{5.50}\selectfont\bfseries, text=archd] at (136,271) {RidePool API $\cdot$ Node 20 $\cdot$ TypeScript $\cdot$ Express 5};
+\fill[archa] (140,294) rectangle (1080,330);
+\draw[draw=archj, line width=0.42pt] (140,294) rectangle (1080,330);
+\node[anchor=base west, inner sep=0pt, font=\fontsize{3.93}{4.71}\selectfont\bfseries, text=archd] at (156,317) {Middleware};
+\node[anchor=base west, inner sep=0pt, font=\fontsize{3.76}{4.52}\selectfont, text=archi] at (246,317) {security headers $\cdot$ input sanitizer $\cdot$ rate limits $\cdot$ token check $\cdot$ strict check on money \& account routes};
+\fill[archa] (140,350) rectangle (300,420);
+\draw[draw=archj, line width=0.42pt] (140,350) rectangle (300,420);
+\node[anchor=base, inner sep=0pt, font=\fontsize{4.25}{5.10}\selectfont\bfseries, text=archd] at (220,378) {Routes};
+\node[anchor=base, inner sep=0pt, font=\fontsize{3.60}{4.32}\selectfont, text=arche] at (220,398) {17 files $\cdot$ /api/*};
+\fill[archa] (330,350) rectangle (490,420);
+\draw[draw=archj, line width=0.42pt] (330,350) rectangle (490,420);
+\node[anchor=base, inner sep=0pt, font=\fontsize{4.25}{5.10}\selectfont\bfseries, text=archd] at (410,378) {Controllers};
+\node[anchor=base, inner sep=0pt, font=\fontsize{3.60}{4.32}\selectfont, text=arche] at (410,398) {validate $\cdot$ respond};
+\draw[draw=archi, line width=0.42pt, -{Stealth[length=1.5mm,width=1.1mm]}] (300,385) -- (328,385);
+\draw[draw=archi, line width=0.42pt, -{Stealth[length=1.5mm,width=1.1mm]}] (490,385) -- (518,385);
+\fill[archa] (520,350) rectangle (1080,560);
+\fill[archk] (520,350) rectangle (1080,376);
+\draw[draw=archj, line width=0.3pt] (520,376) -- (1080,376);
+\draw[draw=archj, line width=0.42pt] (520,350) rectangle (1080,560);
+\node[anchor=base west, inner sep=0pt, font=\fontsize{4.25}{5.10}\selectfont\bfseries, text=archd] at (536,368) {Services};
+\node[anchor=base west, inner sep=0pt, font=\fontsize{3.93}{4.71}\selectfont, text=archd] at (536,398) {Pool matching};
+\node[anchor=base west, inner sep=0pt, font=\fontsize{3.93}{4.71}\selectfont, text=archd] at (536,420) {Stop-order engine};
+\node[anchor=base west, inner sep=0pt, font=\fontsize{3.93}{4.71}\selectfont, text=archd] at (536,442) {Road-time client (OSRM)};
+\node[anchor=base west, inner sep=0pt, font=\fontsize{3.93}{4.71}\selectfont, text=archd] at (536,464) {Traffic check (Google)};
+\node[anchor=base west, inner sep=0pt, font=\fontsize{3.93}{4.71}\selectfont, text=archd] at (536,486) {Place search \& quota};
+\node[anchor=base west, inner sep=0pt, font=\fontsize{3.93}{4.71}\selectfont, text=archd] at (536,508) {Stored route \& navigation};
+\node[anchor=base west, inner sep=0pt, font=\fontsize{3.93}{4.71}\selectfont, text=archd] at (812,398) {Fare $\cdot$ wallet $\cdot$ promo $\cdot$ penalty};
+\node[anchor=base west, inner sep=0pt, font=\fontsize{3.93}{4.71}\selectfont, text=archd] at (812,420) {Advance booking \& dispatch};
+\node[anchor=base west, inner sep=0pt, font=\fontsize{3.93}{4.71}\selectfont, text=archd] at (812,442) {Advance scheduler};
+\node[anchor=base west, inner sep=0pt, font=\fontsize{3.93}{4.71}\selectfont, text=archd] at (812,464) {Notifications \& push};
+\node[anchor=base west, inner sep=0pt, font=\fontsize{3.93}{4.71}\selectfont, text=archd] at (812,486) {Priyo Sathi $\cdot$ audit $\cdot$ analytics};
+\node[anchor=base west, inner sep=0pt, font=\fontsize{3.93}{4.71}\selectfont, text=archd] at (812,508) {Messaging $\cdot$ offline sync};
+\fill[archa] (140,450) rectangle (490,560);
+\draw[draw=archj, line width=0.42pt] (140,450) rectangle (490,560);
+\node[anchor=base west, inner sep=0pt, font=\fontsize{4.25}{5.10}\selectfont\bfseries, text=archd] at (156,474) {Cache};
+\node[anchor=base west, inner sep=0pt, font=\fontsize{3.93}{4.71}\selectfont, text=archd] at (156,498) {Redis, or an in-memory cache};
+\node[anchor=base west, inner sep=0pt, font=\fontsize{3.93}{4.71}\selectfont, text=archd] at (156,518) {in MVP mode};
+\node[anchor=base west, inner sep=0pt, font=\fontsize{3.93}{4.71}\selectfont, text=arche] at (156,538) {road-time tables $\cdot$ Google results};
+\draw[draw=archi, line width=0.42pt, {Stealth[length=1.5mm,width=1.1mm]}-{Stealth[length=1.5mm,width=1.1mm]}] (518,505) -- (492,505);
+\fill[archh] (1180,350) rectangle (1400,400);
+\draw[draw=arche, line width=0.42pt] (1180,350) rectangle (1400,400);
+\node[anchor=base, inner sep=0pt, font=\fontsize{4.25}{5.10}\selectfont\bfseries, text=archd] at (1290,370) {OSRM routing server};
+\node[anchor=base, inner sep=0pt, font=\fontsize{3.60}{4.32}\selectfont, text=arche] at (1290,388) {road time \& distance tables};
+\fill[archh] (1180,408) rectangle (1400,470);
+\draw[draw=arche, line width=0.42pt] (1180,408) rectangle (1400,470);
+\node[anchor=base, inner sep=0pt, font=\fontsize{4.25}{5.10}\selectfont\bfseries, text=archd] at (1290,428) {Google Maps Platform};
+\node[anchor=base, inner sep=0pt, font=\fontsize{3.60}{4.32}\selectfont, text=arche] at (1290,445) {Places API (New)};
+\node[anchor=base, inner sep=0pt, font=\fontsize{3.60}{4.32}\selectfont, text=arche] at (1290,461) {Routes API (traffic check)};
+\fill[archh] (1180,478) rectangle (1400,528);
+\draw[draw=arche, line width=0.42pt] (1180,478) rectangle (1400,528);
+\node[anchor=base, inner sep=0pt, font=\fontsize{4.25}{5.10}\selectfont\bfseries, text=archd] at (1290,498) {Firebase Cloud Messaging};
+\node[anchor=base, inner sep=0pt, font=\fontsize{3.60}{4.32}\selectfont, text=arche] at (1290,516) {push to both apps};
+\fill[archa] (1180,536) rectangle (1400,586);
+\draw[draw=arche, line width=0.42pt, dash pattern=on 1.8pt off 1.2pt] (1180,536) rectangle (1400,586);
+\node[anchor=base, inner sep=0pt, font=\fontsize{4.25}{5.10}\selectfont\bfseries, text=archd] at (1290,556) {Payment gateway};
+\node[anchor=base, inner sep=0pt, font=\fontsize{3.60}{4.32}\selectfont, text=arche] at (1290,574) {bKash $\cdot$ SSLCommerz $\cdot$ placeholder};
+\draw[draw=archi, line width=0.42pt, -{Stealth[length=1.5mm,width=1.1mm]}] (1080,375) -- (1178,375);
+\draw[draw=archi, line width=0.42pt, -{Stealth[length=1.5mm,width=1.1mm]}] (1080,439) -- (1178,439);
+\draw[draw=archi, line width=0.42pt, -{Stealth[length=1.5mm,width=1.1mm]}] (1080,503) -- (1178,503);
+\draw[draw=archi, line width=0.42pt, dash pattern=on 2pt off 1.4pt, -{Stealth[length=1.5mm,width=1.1mm]}] (1080,548) -- (1178,548);
+\fill[archa] (120,640) rectangle (1100,880);
+\fill[archl] (120,640) rectangle (1100,670);
+\draw[draw=archm, line width=0.3pt] (120,670) -- (1100,670);
+\draw[draw=archm, line width=0.48pt] (120,640) rectangle (1100,880);
+\node[anchor=base west, inner sep=0pt, font=\fontsize{4.58}{5.50}\selectfont\bfseries, text=archd] at (136,661) {Supabase};
+\node[anchor=base west, inner sep=0pt, font=\fontsize{3.93}{4.71}\selectfont, text=arche] at (222,661) {managed PostgreSQL $\cdot$ Auth $\cdot$ Realtime};
+\fill[archa] (140,684) rectangle (380,860);
+\draw[draw=archj, line width=0.42pt] (140,684) rectangle (380,860);
+\node[anchor=base west, inner sep=0pt, font=\fontsize{4.25}{5.10}\selectfont\bfseries, text=archd] at (156,706) {Auth};
+\node[anchor=base west, inner sep=0pt, font=\fontsize{3.93}{4.71}\selectfont, text=archd] at (156,730) {sign-in, refresh, OTP via the API};
+\node[anchor=base west, inner sep=0pt, font=\fontsize{3.93}{4.71}\selectfont, text=archd] at (156,750) {JWT signing keys (JWKS)};
+\node[anchor=base west, inner sep=0pt, font=\fontsize{3.93}{4.71}\selectfont, text=arche] at (156,770) {one auth client per sign-in};
+\fill[archa] (400,684) rectangle (800,860);
+\draw[draw=archj, line width=0.42pt] (400,684) rectangle (800,860);
+\node[anchor=base west, inner sep=0pt, font=\fontsize{4.25}{5.10}\selectfont\bfseries, text=archd] at (416,706) {PostgreSQL + PostGIS};
+\node[anchor=base west, inner sep=0pt, font=\fontsize{3.93}{4.71}\selectfont, text=archd] at (416,730) {30 tables $\cdot$ row-level security $\cdot$ H3 indexes};
+\node[anchor=base west, inner sep=0pt, font=\fontsize{3.93}{4.71}\selectfont\bfseries, text=arche] at (416,754) {atomic database procedures for};
+\node[anchor=base west, inner sep=0pt, font=\fontsize{3.93}{4.71}\selectfont, text=archd] at (416,774) {joining and accepting pools};
+\node[anchor=base west, inner sep=0pt, font=\fontsize{3.93}{4.71}\selectfont, text=archd] at (416,794) {wallet debits};
+\node[anchor=base west, inner sep=0pt, font=\fontsize{3.93}{4.71}\selectfont, text=archd] at (416,814) {live location $\cdot$ stop progress};
+\node[anchor=base west, inner sep=0pt, font=\fontsize{3.93}{4.71}\selectfont, text=archd] at (416,834) {advance-booking assignment};
+\fill[archa] (820,684) rectangle (1080,860);
+\draw[draw=archj, line width=0.42pt] (820,684) rectangle (1080,860);
+\node[anchor=base west, inner sep=0pt, font=\fontsize{4.25}{5.10}\selectfont\bfseries, text=archd] at (836,706) {Realtime};
+\node[anchor=base west, inner sep=0pt, font=\fontsize{3.93}{4.71}\selectfont, text=archd] at (836,730) {vehicle locations};
+\node[anchor=base west, inner sep=0pt, font=\fontsize{3.93}{4.71}\selectfont, text=archd] at (836,750) {pools \& members};
+\node[anchor=base west, inner sep=0pt, font=\fontsize{3.93}{4.71}\selectfont, text=archd] at (836,770) {chat messages};
+\node[anchor=base west, inner sep=0pt, font=\fontsize{3.60}{4.32}\selectfont, text=arche] at (836,794) {WebSocket to both apps};
+\draw[draw=archi, line width=0.42pt, -{Stealth[length=1.5mm,width=1.1mm]}] (280,180) -- (280,248);
+\node[anchor=base west, inner sep=0pt, font=\fontsize{3.76}{4.52}\selectfont, text=archi] at (290,220) {HTTPS REST $\cdot$ Bearer JWT};
+\draw[draw=archi, line width=0.42pt, -{Stealth[length=1.5mm,width=1.1mm]}] (680,180) -- (680,248);
+\node[anchor=base east, inner sep=0pt, font=\fontsize{3.76}{4.52}\selectfont, text=archi] at (670,220) {REST $\cdot$ GPS every $\leq$ 10 s};
+\draw[draw=archi, line width=0.42pt, -{Stealth[length=1.5mm,width=1.1mm]}] (260,580) -- (260,682);
+\node[anchor=base west, inner sep=0pt, font=\fontsize{3.76}{4.52}\selectfont, text=archi] at (270,616) {token verification};
+\draw[draw=archi, line width=0.42pt, -{Stealth[length=1.5mm,width=1.1mm]}] (600,580) -- (600,682);
+\node[anchor=base west, inner sep=0pt, font=\fontsize{3.76}{4.52}\selectfont, text=archi] at (610,616) {SQL queries $\cdot$ database procedures};
+\draw[draw=archm, line width=0.42pt, dash pattern=on 2pt off 1.4pt, -{Stealth[length=1.6mm,width=1.2mm,open]}] (1080,772) -- (1440,772) -- (1440,40) -- (220,40) -- (220,58);
+\draw[draw=archm, line width=0.42pt, dash pattern=on 2pt off 1.4pt, -{Stealth[length=1.6mm,width=1.2mm,open]}] (1440,210) -- (760,210) -- (760,182);
+\fill[archm] (1440,210) circle (0.04cm);
+\node[anchor=base, inner sep=0pt, font=\fontsize{3.76}{4.52}\selectfont, text=archm] at (830,32) {Supabase Realtime (WebSocket): driver position $\cdot$ pool $\cdot$ chat};
+\node[anchor=base, inner sep=0pt, font=\fontsize{3.76}{4.52}\selectfont, text=archm] at (1000,204) {Realtime: pool updates};
+\draw[draw=archi, line width=0.42pt, -{Stealth[length=1.5mm,width=1.1mm]}] (130,920) -- (172,920);
+\node[anchor=base west, inner sep=0pt, font=\fontsize{3.76}{4.52}\selectfont, text=archi] at (180,924) {request / call};
+\draw[draw=archm, line width=0.42pt, dash pattern=on 2pt off 1.4pt, -{Stealth[length=1.6mm,width=1.2mm,open]}] (300,920) -- (342,920);
+\node[anchor=base west, inner sep=0pt, font=\fontsize{3.76}{4.52}\selectfont, text=archi] at (350,924) {Realtime push (async)};
+\fill[archa] (520,910) rectangle (550,930);
+\draw[draw=arche, line width=0.42pt, dash pattern=on 1.8pt off 1.2pt] (520,910) rectangle (550,930);
+\node[anchor=base west, inner sep=0pt, font=\fontsize{3.76}{4.52}\selectfont, text=archi] at (558,924) {placeholder integration};
+\node[anchor=base west, inner sep=0pt, font=\fontsize{3.76}{4.52}\selectfont, text=arche] at (760,924) {blue = rider $\cdot$ amber = driver $\cdot$ green = data $\cdot$ grey = external};
+\end{tikzpicture}
+% ============================= END FIGURE ============================
+\end{document}
+
+% =====================================================================
+%  Natural size is about 17.0 x 11.0 cm. Fit it to the text width:
+%    \begin{figure}[htbp]\centering
+%      \resizebox{\textwidth}{!}{\input{architecture-diagram-body}}
+%      \caption{System architecture of RidePool.}
+%    \end{figure}
+%  A landscape page (rotating package, sidewaysfigure) reads larger.
+% =====================================================================

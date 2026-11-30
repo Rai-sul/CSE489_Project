@@ -1,0 +1,343 @@
+% =====================================================================
+%  RidePool -- UML Sequence Diagram: one pooled ride, request to rating.
+%  Endpoint paths and atomic function names are the real ones.
+%  Standalone TikZ figure; pixel-like units match the SVG beside it.
+%  It is TALL -- see the footer for placement.
+% =====================================================================
+\documentclass[border=4pt]{standalone}
+
+\usepackage[T1]{fontenc}          % (*)
+\usepackage{tikz}                 % (*)
+\usetikzlibrary{arrows.meta}      % (*)
+\usepackage{xcolor}               % (*)
+
+\definecolor{riderblue}{HTML}{2563EB}
+\definecolor{riderbg}{HTML}{EFF6FF}
+\definecolor{inkdark}{HTML}{111827}
+\definecolor{linegrey}{HTML}{374151}
+\definecolor{midgrey}{HTML}{6B7280}
+\definecolor{faintgrey}{HTML}{9CA3AF}
+\definecolor{hairline}{HTML}{E5E7EB}
+\definecolor{sunken}{HTML}{F9FAFB}
+\definecolor{fragbg}{HTML}{F3F4F6}
+
+\newcommand{\sqname}{\fontsize{5.4}{6.2}\selectfont\bfseries}
+\newcommand{\sqrole}{\fontsize{4.2}{5.0}\selectfont}
+\newcommand{\sqmsg}{\fontsize{4.8}{5.6}\selectfont}
+\newcommand{\sqsub}{\fontsize{3.8}{4.6}\selectfont}
+\newcommand{\sqphase}{\fontsize{5.2}{6.0}\selectfont\bfseries}
+\newcommand{\sqfrag}{\fontsize{4.8}{5.6}\selectfont\bfseries}
+\newcommand{\sqguard}{\fontsize{4.6}{5.4}\selectfont}
+
+\tikzset{
+  life/.style={draw=faintgrey, line width=0.35pt, dash pattern=on 1.4pt off 1.2pt},
+  call/.style={draw=linegrey, line width=0.4pt, -{Stealth[length=1.5mm,width=1.1mm]}},
+  ret/.style ={draw=linegrey, line width=0.4pt, dash pattern=on 1.6pt off 1.2pt,
+               -{Stealth[length=1.5mm,width=1.1mm,open]}},
+  asyn/.style={draw=linegrey, line width=0.4pt, -{Stealth[length=1.5mm,width=1.1mm,open]}},
+  frag/.style={draw=midgrey, line width=0.35pt},
+}
+
+\begin{document}
+% ============================ BEGIN FIGURE ===========================
+\begin{tikzpicture}[x=0.0127cm, y=-0.0127cm]
+
+% ---------------- phase divider rules (labels come last) ----------------
+\draw[draw=hairline, line width=0.3pt] (24,146) -- (1646,146);
+\draw[draw=hairline, line width=0.3pt] (24,710) -- (1646,710);
+\draw[draw=hairline, line width=0.3pt] (24,1112) -- (1646,1112);
+\draw[draw=hairline, line width=0.3pt] (24,1464) -- (1646,1464);
+\draw[draw=hairline, line width=0.3pt] (24,1970) -- (1646,1970);
+
+% ---------------- lifelines ----------------
+\draw[life] (120,92) -- (120,2374);
+\draw[life] (380,92) -- (380,2374);
+\draw[life] (630,92) -- (630,2374);
+\draw[life] (880,92) -- (880,2374);
+\draw[life] (1110,92) -- (1110,2374);
+\draw[life] (1330,92) -- (1330,2374);
+\draw[life] (1550,92) -- (1550,2374);
+
+% ---------------- label knockouts (white, under the activation bars) ----------------
+\node[anchor=base, font=\sqmsg, text=white, fill=white, inner xsep=1.5pt, inner ysep=0.8pt] at (249.5,206) {GET /api/pools/search};
+\node[anchor=base, font=\sqsub, text=white, fill=white, inner xsep=1.5pt, inner ysep=0.8pt] at (249.5,219) {{ pickup, dropoff, vehicle\_type }};
+\node[anchor=base, font=\sqmsg, text=white, fill=white, inner xsep=1.5pt, inner ysep=0.8pt] at (629.5,246) {matchPool(rider trip)};
+\node[anchor=base, font=\sqmsg, text=white, fill=white, inner xsep=1.5pt, inner ysep=0.8pt] at (755.5,282) {SELECT live pools of this vehicle type};
+\node[anchor=base, font=\sqsub, text=white, fill=white, inner xsep=1.5pt, inner ysep=0.8pt] at (755.5,295) {seats $\cdot$ liveness $\cdot$ FEMALE\_ONLY $\cdot$ not already in};
+\node[anchor=base, font=\sqmsg, text=white, fill=white, inner xsep=1.5pt, inner ysep=0.8pt] at (754.5,322) {candidate pools + members};
+\node[anchor=base west, font=\sqmsg, text=white, fill=white, inner xsep=1.5pt, inner ysep=0.8pt] at (944,392) {H3 shortlist on trip lines};
+\node[anchor=base west, font=\sqsub, text=white, fill=white, inner xsep=1.5pt, inner ysep=0.8pt] at (944,406) {res 7 cells $\cdot$ closest first};
+\node[anchor=base, font=\sqmsg, text=white, fill=white, inner xsep=1.5pt, inner ysep=0.8pt] at (994.5,426) {OSRM /table per candidate};
+\node[anchor=base, font=\sqsub, text=white, fill=white, inner xsep=1.5pt, inner ysep=0.8pt] at (994.5,439) {$\leq$ 8 points $\cdot$ directed $\cdot$ approach=curb};
+\node[anchor=base, font=\sqmsg, text=white, fill=white, inner xsep=1.5pt, inner ysep=0.8pt] at (995.5,466) {road time \& distance table};
+\node[anchor=base west, font=\sqmsg, text=white, fill=white, inner xsep=1.5pt, inner ysep=0.8pt] at (944,536) {stopOrder engine};
+\node[anchor=base west, font=\sqsub, text=white, fill=white, inner xsep=1.5pt, inner ysep=0.8pt] at (944,550) {every order $\cdot$ delay \& added-driving rules};
+\node[anchor=base, font=\sqmsg, text=white, fill=white, inner xsep=1.5pt, inner ysep=0.8pt] at (1104.5,570) {computeRoutes TRAFFIC\_AWARE};
+\node[anchor=base, font=\sqsub, text=white, fill=white, inner xsep=1.5pt, inner ysep=0.8pt] at (1104.5,583) {finalists only $\cdot$ 5 s timeout};
+\node[anchor=base, font=\sqmsg, text=white, fill=white, inner xsep=1.5pt, inner ysep=0.8pt] at (1105.5,610) {leg durations};
+\node[anchor=base, font=\sqmsg, text=white, fill=white, inner xsep=1.5pt, inner ysep=0.8pt] at (630.5,648) {ranked PoolMatchSummary cards};
+\node[anchor=base, font=\sqmsg, text=white, fill=white, inner xsep=1.5pt, inner ysep=0.8pt] at (250.5,686) {200 {[} pools {]}};
+\node[anchor=base, font=\sqmsg, text=white, fill=white, inner xsep=1.5pt, inner ysep=0.8pt] at (249.5,808) {POST /api/pools/:poolId/join};
+\node[anchor=base, font=\sqmsg, text=white, fill=white, inner xsep=1.5pt, inner ysep=0.8pt] at (629.5,844) {matchPool() again};
+\node[anchor=base, font=\sqsub, text=white, fill=white, inner xsep=1.5pt, inner ysep=0.8pt] at (629.5,857) {on the ride row $\cdot$ Google result reused};
+\node[anchor=base, font=\sqmsg, text=white, fill=white, inner xsep=1.5pt, inner ysep=0.8pt] at (630.5,884) {stop order};
+\node[anchor=base, font=\sqmsg, text=white, fill=white, inner xsep=1.5pt, inner ysep=0.8pt] at (504.5,920) {atomic\_join\_pool(pool, user, ride, stop\_order)};
+\node[anchor=base, font=\sqsub, text=white, fill=white, inner xsep=1.5pt, inner ysep=0.8pt] at (504.5,933) {row lock $\cdot$ seats $\cdot$ pickup range $\cdot$ gender $\cdot$ riders unchanged};
+\node[anchor=base, font=\sqmsg, text=white, fill=white, inner xsep=1.5pt, inner ysep=0.8pt] at (505.5,960) {joined $\cdot$ stop\_order saved};
+\node[anchor=base, font=\sqmsg, text=white, fill=white, inner xsep=1.5pt, inner ysep=0.8pt] at (249.5,1026) {POST /api/pools/create};
+\node[anchor=base, font=\sqsub, text=white, fill=white, inner xsep=1.5pt, inner ysep=0.8pt] at (249.5,1039) {stores the creator's two stops};
+\node[anchor=base, font=\sqmsg, text=white, fill=white, inner xsep=1.5pt, inner ysep=0.8pt] at (250.5,1088) {200 { pool, fare\_per\_person }};
+\node[anchor=base, font=\sqmsg, text=white, fill=white, inner xsep=1.5pt, inner ysep=0.8pt] at (965.5,1172) {POST /api/driver/go-online};
+\node[anchor=base, font=\sqsub, text=white, fill=white, inner xsep=1.5pt, inner ysep=0.8pt] at (965.5,1185) {vehicle, location $\rightarrow$ driver\_sessions};
+\node[anchor=base, font=\sqmsg, text=white, fill=white, inner xsep=1.5pt, inner ysep=0.8pt] at (965.5,1212) {GET /api/driver/available-pools};
+\node[anchor=base, font=\sqmsg, text=white, fill=white, inner xsep=1.5pt, inner ysep=0.8pt] at (964.5,1250) {200 {[} offers near driver\_h3 res 8 {]}};
+\node[anchor=base, font=\sqmsg, text=white, fill=white, inner xsep=1.5pt, inner ysep=0.8pt] at (965.5,1288) {POST /api/driver/pools/:poolId/accept};
+\node[anchor=base, font=\sqmsg, text=white, fill=white, inner xsep=1.5pt, inner ysep=0.8pt] at (504.5,1324) {atomic\_accept\_pool(pool, driver)};
+\node[anchor=base, font=\sqsub, text=white, fill=white, inner xsep=1.5pt, inner ysep=0.8pt] at (504.5,1337) {SKIP LOCKED --- no double assignment};
+\node[anchor=base, font=\sqmsg, text=white, fill=white, inner xsep=1.5pt, inner ysep=0.8pt] at (505.5,1364) {assigned $\cdot$ pickup window opened};
+\node[anchor=base, font=\sqmsg, text=white, fill=white, inner xsep=1.5pt, inner ysep=0.8pt] at (964.5,1402) {200 { passengers, stops }};
+\node[anchor=base, font=\sqmsg, text=white, fill=white, inner xsep=1.5pt, inner ysep=0.8pt] at (250.5,1440) {push: driver, vehicle, ETA};
+\node[anchor=base, font=\sqmsg, text=white, fill=white, inner xsep=1.5pt, inner ysep=0.8pt] at (965.5,1524) {GET /api/pools/:poolId/route};
+\node[anchor=base, font=\sqsub, text=white, fill=white, inner xsep=1.5pt, inner ysep=0.8pt] at (965.5,1537) {stored stop order $\cdot$ next stop};
+\node[anchor=base, font=\sqmsg, text=white, fill=white, inner xsep=1.5pt, inner ysep=0.8pt] at (965.5,1598) {PUT /api/driver/location};
+\node[anchor=base, font=\sqsub, text=white, fill=white, inner xsep=1.5pt, inner ysep=0.8pt] at (965.5,1611) {a foreground-service task keeps sending};
+\node[anchor=base, font=\sqmsg, text=white, fill=white, inner xsep=1.5pt, inner ysep=0.8pt] at (504.5,1636) {update\_vehicle\_location(...)};
+\node[anchor=base, font=\sqsub, text=white, fill=white, inner xsep=1.5pt, inner ysep=0.8pt] at (504.5,1649) {one write $\cdot$ H3 res 8 / res 9};
+\node[anchor=base, font=\sqmsg, text=white, fill=white, inner xsep=1.5pt, inner ysep=0.8pt] at (375.5,1674) {Realtime: vehicle\_locations UPDATE};
+\node[anchor=base, font=\sqsub, text=white, fill=white, inner xsep=1.5pt, inner ysep=0.8pt] at (375.5,1687) {DriverMarker glides the car};
+\node[anchor=base, font=\sqmsg, text=white, fill=white, inner xsep=1.5pt, inner ysep=0.8pt] at (965.5,1736) {POST /api/driver/ride/start};
+\node[anchor=base, font=\sqmsg, text=white, fill=white, inner xsep=1.5pt, inner ysep=0.8pt] at (965.5,1810) {POST /api/driver/pickup $|$ dropoff/:passengerId};
+\node[anchor=base, font=\sqmsg, text=white, fill=white, inner xsep=1.5pt, inner ysep=0.8pt] at (504.5,1846) {mark\_pool\_stop\_done(pool, stop)};
+\node[anchor=base, font=\sqsub, text=white, fill=white, inner xsep=1.5pt, inner ysep=0.8pt] at (504.5,1859) {pickup before its drop-off $\cdot$ once per stop};
+\node[anchor=base, font=\sqmsg, text=white, fill=white, inner xsep=1.5pt, inner ysep=0.8pt] at (250.5,1886) {push: picked up $\cdot$ trip status};
+\node[anchor=base, font=\sqmsg, text=white, fill=white, inner xsep=1.5pt, inner ysep=0.8pt] at (965.5,1946) {POST /api/driver/ride/complete};
+\node[anchor=base, font=\sqmsg, text=white, fill=white, inner xsep=1.5pt, inner ysep=0.8pt] at (629.5,2030) {routeTotals() $\cdot$ splitFare()};
+\node[anchor=base, font=\sqsub, text=white, fill=white, inner xsep=1.5pt, inner ysep=0.8pt] at (629.5,2043) {fare on road totals along stop\_order};
+\node[anchor=base, font=\sqmsg, text=white, fill=white, inner xsep=1.5pt, inner ysep=0.8pt] at (994.5,2070) {OSRM /table along the saved order};
+\node[anchor=base, font=\sqmsg, text=white, fill=white, inner xsep=1.5pt, inner ysep=0.8pt] at (995.5,2108) {road km \& minutes};
+\node[anchor=base, font=\sqmsg, text=white, fill=white, inner xsep=1.5pt, inner ysep=0.8pt] at (630.5,2146) {per-rider share};
+\node[anchor=base, font=\sqmsg, text=white, fill=white, inner xsep=1.5pt, inner ysep=0.8pt] at (249.5,2182) {POST /api/payments/process};
+\node[anchor=base, font=\sqsub, text=white, fill=white, inner xsep=1.5pt, inner ysep=0.8pt] at (249.5,2195) {authenticateStrict $\cdot$ WALLET $|$ CASH $|$ MOBILE\_BANKING};
+\node[anchor=base, font=\sqmsg, text=white, fill=white, inner xsep=1.5pt, inner ysep=0.8pt] at (504.5,2220) {atomic\_wallet\_debit(rider, share)};
+\node[anchor=base, font=\sqsub, text=white, fill=white, inner xsep=1.5pt, inner ysep=0.8pt] at (504.5,2233) {refuses a negative balance, writes the transaction};
+\node[anchor=base, font=\sqmsg, text=white, fill=white, inner xsep=1.5pt, inner ysep=0.8pt] at (505.5,2260) {transaction $\cdot$ new balance};
+\node[anchor=base, font=\sqmsg, text=white, fill=white, inner xsep=1.5pt, inner ysep=0.8pt] at (250.5,2298) {200 receipt};
+\node[anchor=base, font=\sqmsg, text=white, fill=white, inner xsep=1.5pt, inner ysep=0.8pt] at (249.5,2334) {POST /api/ratings};
+\node[anchor=base, font=\sqsub, text=white, fill=white, inner xsep=1.5pt, inner ysep=0.8pt] at (249.5,2347) {the driver rates the riders with the same call};
+\node[anchor=base west, font=\sqguard, text=white, fill=white, inner xsep=1.5pt, inner ysep=0.8pt] at (130,772) {{[} matching pool found {]}};
+\node[anchor=base west, font=\sqguard, text=white, fill=white, inner xsep=1.5pt, inner ysep=0.8pt] at (56,997) {{[} none within range {]}};
+\node[anchor=base west, font=\sqguard, text=white, fill=white, inner xsep=1.5pt, inner ysep=0.8pt] at (130,1564) {{[} every $\leq$ 10 s, for the whole trip {]}};
+\node[anchor=base west, font=\sqguard, text=white, fill=white, inner xsep=1.5pt, inner ysep=0.8pt] at (130,1774) {{[} each stop, in stored order {]}};
+
+% ---------------- activation bars ----------------
+\draw[draw=riderblue, line width=0.3pt, fill=riderbg] (114,210) rectangle (126,238);
+\draw[draw=riderblue, line width=0.3pt, fill=riderbg] (114,688) rectangle (126,716);
+\draw[draw=riderblue, line width=0.3pt, fill=riderbg] (114,810) rectangle (126,838);
+\draw[draw=riderblue, line width=0.3pt, fill=riderbg] (114,1030) rectangle (126,1118);
+\draw[draw=riderblue, line width=0.3pt, fill=riderbg] (114,1442) rectangle (126,1470);
+\draw[draw=riderblue, line width=0.3pt, fill=riderbg] (114,1678) rectangle (126,1706);
+\draw[draw=riderblue, line width=0.3pt, fill=riderbg] (114,1888) rectangle (126,1916);
+\draw[draw=riderblue, line width=0.3pt, fill=riderbg] (114,2186) rectangle (126,2214);
+\draw[draw=riderblue, line width=0.3pt, fill=riderbg] (114,2300) rectangle (126,2366);
+\draw[draw=riderblue, line width=0.3pt, fill=riderbg] (374,210) rectangle (386,276);
+\draw[draw=riderblue, line width=0.3pt, fill=riderbg] (374,650) rectangle (386,716);
+\draw[draw=riderblue, line width=0.3pt, fill=riderbg] (374,810) rectangle (386,1668);
+\draw[draw=riderblue, line width=0.3pt, fill=riderbg] (374,1738) rectangle (386,2062);
+\draw[draw=riderblue, line width=0.3pt, fill=riderbg] (374,2148) rectangle (386,2366);
+\draw[draw=riderblue, line width=0.3pt, fill=riderbg] (624,286) rectangle (636,352);
+\draw[draw=riderblue, line width=0.3pt, fill=riderbg] (624,924) rectangle (636,990);
+\draw[draw=riderblue, line width=0.3pt, fill=riderbg] (624,1328) rectangle (636,1394);
+\draw[draw=riderblue, line width=0.3pt, fill=riderbg] (624,1640) rectangle (636,1706);
+\draw[draw=riderblue, line width=0.3pt, fill=riderbg] (624,1850) rectangle (636,1878);
+\draw[draw=riderblue, line width=0.3pt, fill=riderbg] (624,2224) rectangle (636,2290);
+\draw[draw=riderblue, line width=0.3pt, fill=riderbg] (874,248) rectangle (886,678);
+\draw[draw=riderblue, line width=0.3pt, fill=riderbg] (874,848) rectangle (886,914);
+\draw[draw=riderblue, line width=0.3pt, fill=riderbg] (874,2034) rectangle (886,2176);
+\draw[draw=riderblue, line width=0.3pt, fill=riderbg] (1104,430) rectangle (1116,496);
+\draw[draw=riderblue, line width=0.3pt, fill=riderbg] (1104,2072) rectangle (1116,2138);
+\draw[draw=riderblue, line width=0.3pt, fill=riderbg] (1324,574) rectangle (1336,640);
+\draw[draw=riderblue, line width=0.3pt, fill=riderbg] (1544,1176) rectangle (1556,1318);
+\draw[draw=riderblue, line width=0.3pt, fill=riderbg] (1544,1404) rectangle (1556,1432);
+\draw[draw=riderblue, line width=0.3pt, fill=riderbg] (1544,1528) rectangle (1556,1630);
+\draw[draw=riderblue, line width=0.3pt, fill=riderbg] (1544,1738) rectangle (1556,1840);
+\draw[draw=riderblue, line width=0.3pt, fill=riderbg] (1544,1948) rectangle (1556,1976);
+
+% ---------------- combined fragments ----------------
+\draw[frag] (44,756) rectangle (956,1048);
+\draw[frag, fill=fragbg] (44,756) -- (108,756) -- (120,778) -- (44,778) -- cycle;
+\node[anchor=base west, font=\sqfrag, text=inkdark] at (56,772) {alt};
+\node[anchor=base west, font=\sqguard, text=linegrey] at (130,772) {{[} matching pool found {]}};
+\draw[frag, dash pattern=on 1.6pt off 1.2pt] (44,980) -- (956,980);
+\node[anchor=base west, font=\sqguard, text=linegrey] at (56,997) {{[} none within range {]}};
+\draw[frag] (44,1548) rectangle (1626,1696);
+\draw[frag, fill=fragbg] (44,1548) -- (108,1548) -- (120,1570) -- (44,1570) -- cycle;
+\node[anchor=base west, font=\sqfrag, text=inkdark] at (56,1564) {loop};
+\node[anchor=base west, font=\sqguard, text=linegrey] at (130,1564) {{[} every $\leq$ 10 s, for the whole trip {]}};
+\draw[frag] (44,1758) rectangle (1626,1906);
+\draw[frag, fill=fragbg] (44,1758) -- (108,1758) -- (120,1780) -- (44,1780) -- cycle;
+\node[anchor=base west, font=\sqfrag, text=inkdark] at (56,1774) {loop};
+\node[anchor=base west, font=\sqguard, text=linegrey] at (130,1774) {{[} each stop, in stored order {]}};
+
+% ---------------- messages ----------------
+\draw[call] (126,224) -- (373,224);
+\node[anchor=base, font=\sqmsg, text=inkdark] at (249.5,206) {GET /api/pools/search};
+\node[anchor=base, font=\sqsub, text=midgrey] at (249.5,219) {{ pickup, dropoff, vehicle\_type }};
+\draw[call] (386,262) -- (873,262);
+\node[anchor=base, font=\sqmsg, text=inkdark] at (629.5,246) {matchPool(rider trip)};
+\draw[call] (874,300) -- (637,300);
+\node[anchor=base, font=\sqmsg, text=inkdark] at (755.5,282) {SELECT live pools of this vehicle type};
+\node[anchor=base, font=\sqsub, text=midgrey] at (755.5,295) {seats $\cdot$ liveness $\cdot$ FEMALE\_ONLY $\cdot$ not already in};
+\draw[ret] (636,338) -- (873,338);
+\node[anchor=base, font=\sqmsg, text=inkdark] at (754.5,322) {candidate pools + members};
+\draw[call] (886,382) -- (934,382) -- (934,408) -- (888,408);
+\node[anchor=base west, font=\sqmsg, text=inkdark] at (944,392) {H3 shortlist on trip lines};
+\node[anchor=base west, font=\sqsub, text=midgrey] at (944,406) {res 7 cells $\cdot$ closest first};
+\draw[call] (886,444) -- (1103,444);
+\node[anchor=base, font=\sqmsg, text=inkdark] at (994.5,426) {OSRM /table per candidate};
+\node[anchor=base, font=\sqsub, text=midgrey] at (994.5,439) {$\leq$ 8 points $\cdot$ directed $\cdot$ approach=curb};
+\draw[ret] (1104,482) -- (887,482);
+\node[anchor=base, font=\sqmsg, text=inkdark] at (995.5,466) {road time \& distance table};
+\draw[call] (886,526) -- (934,526) -- (934,552) -- (888,552);
+\node[anchor=base west, font=\sqmsg, text=inkdark] at (944,536) {stopOrder engine};
+\node[anchor=base west, font=\sqsub, text=midgrey] at (944,550) {every order $\cdot$ delay \& added-driving rules};
+\draw[call] (886,588) -- (1323,588);
+\node[anchor=base, font=\sqmsg, text=inkdark] at (1104.5,570) {computeRoutes TRAFFIC\_AWARE};
+\node[anchor=base, font=\sqsub, text=midgrey] at (1104.5,583) {finalists only $\cdot$ 5 s timeout};
+\draw[ret] (1324,626) -- (887,626);
+\node[anchor=base, font=\sqmsg, text=inkdark] at (1105.5,610) {leg durations};
+\draw[ret] (874,664) -- (387,664);
+\node[anchor=base, font=\sqmsg, text=inkdark] at (630.5,648) {ranked PoolMatchSummary cards};
+\draw[ret] (374,702) -- (127,702);
+\node[anchor=base, font=\sqmsg, text=inkdark] at (250.5,686) {200 {[} pools {]}};
+\draw[call] (126,824) -- (373,824);
+\node[anchor=base, font=\sqmsg, text=inkdark] at (249.5,808) {POST /api/pools/:poolId/join};
+\draw[call] (386,862) -- (873,862);
+\node[anchor=base, font=\sqmsg, text=inkdark] at (629.5,844) {matchPool() again};
+\node[anchor=base, font=\sqsub, text=midgrey] at (629.5,857) {on the ride row $\cdot$ Google result reused};
+\draw[ret] (874,900) -- (387,900);
+\node[anchor=base, font=\sqmsg, text=inkdark] at (630.5,884) {stop order};
+\draw[call] (386,938) -- (623,938);
+\node[anchor=base, font=\sqmsg, text=inkdark] at (504.5,920) {atomic\_join\_pool(pool, user, ride, stop\_order)};
+\node[anchor=base, font=\sqsub, text=midgrey] at (504.5,933) {row lock $\cdot$ seats $\cdot$ pickup range $\cdot$ gender $\cdot$ riders unchanged};
+\draw[ret] (624,976) -- (387,976);
+\node[anchor=base, font=\sqmsg, text=inkdark] at (505.5,960) {joined $\cdot$ stop\_order saved};
+\draw[call] (126,1044) -- (373,1044);
+\node[anchor=base, font=\sqmsg, text=inkdark] at (249.5,1026) {POST /api/pools/create};
+\node[anchor=base, font=\sqsub, text=midgrey] at (249.5,1039) {stores the creator's two stops};
+\draw[ret] (374,1104) -- (127,1104);
+\node[anchor=base, font=\sqmsg, text=inkdark] at (250.5,1088) {200 { pool, fare\_per\_person }};
+\draw[call] (1544,1190) -- (387,1190);
+\node[anchor=base, font=\sqmsg, text=inkdark] at (965.5,1172) {POST /api/driver/go-online};
+\node[anchor=base, font=\sqsub, text=midgrey] at (965.5,1185) {vehicle, location $\rightarrow$ driver\_sessions};
+\draw[call] (1544,1228) -- (387,1228);
+\node[anchor=base, font=\sqmsg, text=inkdark] at (965.5,1212) {GET /api/driver/available-pools};
+\draw[ret] (386,1266) -- (1543,1266);
+\node[anchor=base, font=\sqmsg, text=inkdark] at (964.5,1250) {200 {[} offers near driver\_h3 res 8 {]}};
+\draw[call] (1544,1304) -- (387,1304);
+\node[anchor=base, font=\sqmsg, text=inkdark] at (965.5,1288) {POST /api/driver/pools/:poolId/accept};
+\draw[call] (386,1342) -- (623,1342);
+\node[anchor=base, font=\sqmsg, text=inkdark] at (504.5,1324) {atomic\_accept\_pool(pool, driver)};
+\node[anchor=base, font=\sqsub, text=midgrey] at (504.5,1337) {SKIP LOCKED --- no double assignment};
+\draw[ret] (624,1380) -- (387,1380);
+\node[anchor=base, font=\sqmsg, text=inkdark] at (505.5,1364) {assigned $\cdot$ pickup window opened};
+\draw[ret] (386,1418) -- (1543,1418);
+\node[anchor=base, font=\sqmsg, text=inkdark] at (964.5,1402) {200 { passengers, stops }};
+\draw[asyn] (374,1456) -- (127,1456);
+\node[anchor=base, font=\sqmsg, text=inkdark] at (250.5,1440) {push: driver, vehicle, ETA};
+\draw[call] (1544,1542) -- (387,1542);
+\node[anchor=base, font=\sqmsg, text=inkdark] at (965.5,1524) {GET /api/pools/:poolId/route};
+\node[anchor=base, font=\sqsub, text=midgrey] at (965.5,1537) {stored stop order $\cdot$ next stop};
+\draw[call] (1544,1616) -- (387,1616);
+\node[anchor=base, font=\sqmsg, text=inkdark] at (965.5,1598) {PUT /api/driver/location};
+\node[anchor=base, font=\sqsub, text=midgrey] at (965.5,1611) {a foreground-service task keeps sending};
+\draw[call] (386,1654) -- (623,1654);
+\node[anchor=base, font=\sqmsg, text=inkdark] at (504.5,1636) {update\_vehicle\_location(...)};
+\node[anchor=base, font=\sqsub, text=midgrey] at (504.5,1649) {one write $\cdot$ H3 res 8 / res 9};
+\draw[asyn] (624,1692) -- (127,1692);
+\node[anchor=base, font=\sqmsg, text=inkdark] at (375.5,1674) {Realtime: vehicle\_locations UPDATE};
+\node[anchor=base, font=\sqsub, text=midgrey] at (375.5,1687) {DriverMarker glides the car};
+\draw[call] (1544,1752) -- (387,1752);
+\node[anchor=base, font=\sqmsg, text=inkdark] at (965.5,1736) {POST /api/driver/ride/start};
+\draw[call] (1544,1826) -- (387,1826);
+\node[anchor=base, font=\sqmsg, text=inkdark] at (965.5,1810) {POST /api/driver/pickup $|$ dropoff/:passengerId};
+\draw[call] (386,1864) -- (623,1864);
+\node[anchor=base, font=\sqmsg, text=inkdark] at (504.5,1846) {mark\_pool\_stop\_done(pool, stop)};
+\node[anchor=base, font=\sqsub, text=midgrey] at (504.5,1859) {pickup before its drop-off $\cdot$ once per stop};
+\draw[asyn] (374,1902) -- (127,1902);
+\node[anchor=base, font=\sqmsg, text=inkdark] at (250.5,1886) {push: picked up $\cdot$ trip status};
+\draw[call] (1544,1962) -- (387,1962);
+\node[anchor=base, font=\sqmsg, text=inkdark] at (965.5,1946) {POST /api/driver/ride/complete};
+\draw[call] (386,2048) -- (873,2048);
+\node[anchor=base, font=\sqmsg, text=inkdark] at (629.5,2030) {routeTotals() $\cdot$ splitFare()};
+\node[anchor=base, font=\sqsub, text=midgrey] at (629.5,2043) {fare on road totals along stop\_order};
+\draw[call] (886,2086) -- (1103,2086);
+\node[anchor=base, font=\sqmsg, text=inkdark] at (994.5,2070) {OSRM /table along the saved order};
+\draw[ret] (1104,2124) -- (887,2124);
+\node[anchor=base, font=\sqmsg, text=inkdark] at (995.5,2108) {road km \& minutes};
+\draw[ret] (874,2162) -- (387,2162);
+\node[anchor=base, font=\sqmsg, text=inkdark] at (630.5,2146) {per-rider share};
+\draw[call] (126,2200) -- (373,2200);
+\node[anchor=base, font=\sqmsg, text=inkdark] at (249.5,2182) {POST /api/payments/process};
+\node[anchor=base, font=\sqsub, text=midgrey] at (249.5,2195) {authenticateStrict $\cdot$ WALLET $|$ CASH $|$ MOBILE\_BANKING};
+\draw[call] (386,2238) -- (623,2238);
+\node[anchor=base, font=\sqmsg, text=inkdark] at (504.5,2220) {atomic\_wallet\_debit(rider, share)};
+\node[anchor=base, font=\sqsub, text=midgrey] at (504.5,2233) {refuses a negative balance, writes the transaction};
+\draw[ret] (624,2276) -- (387,2276);
+\node[anchor=base, font=\sqmsg, text=inkdark] at (505.5,2260) {transaction $\cdot$ new balance};
+\draw[ret] (374,2314) -- (127,2314);
+\node[anchor=base, font=\sqmsg, text=inkdark] at (250.5,2298) {200 receipt};
+\draw[call] (126,2352) -- (373,2352);
+\node[anchor=base, font=\sqmsg, text=inkdark] at (249.5,2334) {POST /api/ratings};
+\node[anchor=base, font=\sqsub, text=midgrey] at (249.5,2347) {the driver rates the riders with the same call};
+
+% ---------------- phase labels, over what they cross ----------------
+\node[anchor=base west, font=\sqphase, text=riderblue, fill=white, draw=riderbg,
+      line width=0.3pt, inner xsep=4pt, inner ysep=3pt] at (41,151) {1 $\cdot$ Search and match};
+\node[anchor=base west, font=\sqphase, text=riderblue, fill=white, draw=riderbg,
+      line width=0.3pt, inner xsep=4pt, inner ysep=3pt] at (41,715) {2 $\cdot$ Join a pool};
+\node[anchor=base west, font=\sqphase, text=riderblue, fill=white, draw=riderbg,
+      line width=0.3pt, inner xsep=4pt, inner ysep=3pt] at (41,1117) {3 $\cdot$ Dispatch to a driver};
+\node[anchor=base west, font=\sqphase, text=riderblue, fill=white, draw=riderbg,
+      line width=0.3pt, inner xsep=4pt, inner ysep=3pt] at (41,1469) {4 $\cdot$ Run the trip};
+\node[anchor=base west, font=\sqphase, text=riderblue, fill=white, draw=riderbg,
+      line width=0.3pt, inner xsep=4pt, inner ysep=3pt] at (41,1975) {5 $\cdot$ Settle and rate};
+
+% ---------------- participants ----------------
+\draw[draw=linegrey, line width=0.45pt, fill=sunken] (25,40) rectangle (215,92);
+\node[anchor=base, font=\sqname, text=inkdark] at (120,62) {Rider};
+\node[anchor=base, font=\sqrole, text=midgrey] at (120,79) {CarPoolApp};
+\draw[draw=linegrey, line width=0.45pt, fill=sunken] (285,40) rectangle (475,92);
+\node[anchor=base, font=\sqname, text=inkdark] at (380,62) {RidePool API};
+\node[anchor=base, font=\sqrole, text=midgrey] at (380,79) {Express};
+\draw[draw=linegrey, line width=0.45pt, fill=sunken] (535,40) rectangle (725,92);
+\node[anchor=base, font=\sqname, text=inkdark] at (630,62) {Supabase};
+\node[anchor=base, font=\sqrole, text=midgrey] at (630,79) {PostgreSQL + Realtime};
+\draw[draw=linegrey, line width=0.45pt, fill=sunken] (785,40) rectangle (975,92);
+\node[anchor=base, font=\sqname, text=inkdark] at (880,62) {Matching \& Fare};
+\node[anchor=base, font=\sqrole, text=midgrey] at (880,79) {stopOrder engine};
+\draw[draw=linegrey, line width=0.45pt, fill=sunken] (1015,40) rectangle (1205,92);
+\node[anchor=base, font=\sqname, text=inkdark] at (1110,62) {OSRM};
+\node[anchor=base, font=\sqrole, text=midgrey] at (1110,79) {road time /table};
+\draw[draw=linegrey, line width=0.45pt, fill=sunken] (1235,40) rectangle (1425,92);
+\node[anchor=base, font=\sqname, text=inkdark] at (1330,62) {Google Maps};
+\node[anchor=base, font=\sqrole, text=midgrey] at (1330,79) {Routes (traffic)};
+\draw[draw=linegrey, line width=0.45pt, fill=sunken] (1455,40) rectangle (1645,92);
+\node[anchor=base, font=\sqname, text=inkdark] at (1550,62) {Driver};
+\node[anchor=base, font=\sqrole, text=midgrey] at (1550,79) {DriverApp};
+
+\end{tikzpicture}
+% ============================= END FIGURE ============================
+\end{document}
+
+% =====================================================================
+%  PLACING IT IN THE REPORT
+%  Natural size is about 21.2 x 30.6 cm -- taller than a normal
+%  text block. Give it its own page and fit it to the WIDTH (fitting to
+%  \textheight would overflow the margins, since it is taller than it is wide):
+%    \begin{figure}[p]\centering
+%      \resizebox{\textwidth}{!}{\input{sequence-diagram-body}}
+%      \caption{Sequence diagram for a pooled ride.}
+%    \end{figure}
+%  For larger text, split it at the "4 - Run the trip" divider into two
+%  figures: phases 1-3 (request to dispatch) and phases 4-5 (trip to rating).
+% =====================================================================

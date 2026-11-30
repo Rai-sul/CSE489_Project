@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ride Pooling Poster</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,600,1,0&amp;icon_names=arrow_forward,eco,event_available,group,location_city,route,savings,verified_user,woman&amp;display=block" rel="stylesheet">
+<style>
+@page { size: 24in 18in; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #FFFFFF; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { width: 24in; height: 18in; overflow: hidden; }
+.poster { width: 24in; height: 18in; padding: 0.38in; display: flex; flex-direction: column; gap: 0.2in;
+  font-family: Inter, 'Segoe UI', Arial, sans-serif; font-size: 18pt; line-height: 1.3; color: #000000; background: #FFFFFF;
+  letter-spacing: -0.005em; }
+b { font-weight: 700; }
+sub { font-size: 0.7em; line-height: 0; }
+.ms { font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; line-height: 1;
+  letter-spacing: normal; text-transform: none; white-space: nowrap; direction: ltr;
+  font-feature-settings: 'liga'; -webkit-font-smoothing: antialiased;
+  font-variation-settings: 'FILL' 1, 'wght' 600, 'GRAD' 0, 'opsz' 24; }
+
+/* title band */
+.head { background: #000000; color: #FFFFFF; border-radius: 16pt; padding: 0.2in 0.4in 0.3in;
+  position: relative; overflow: hidden; flex: none; }
+.head::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 0.09in; background: #FFC043; }
+.head h1 { font-size: 48pt; font-weight: 800; letter-spacing: -0.025em; line-height: 1.1; }
+.head .hl { color: #FFC043; }
+.head .meta { display: flex; justify-content: space-between; align-items: baseline; margin-top: 0.08in; }
+.head .team { font-size: 24pt; font-weight: 700; }
+.head .id { color: #AFAFAF; font-weight: 500; }
+.head .dot { color: #FFC043; font-weight: 800; margin: 0 0.16in; }
+.head .tag { font-size: 24pt; font-weight: 800; color: #FFC043; letter-spacing: -0.01em; }
+.head .sup { font-size: 19pt; color: #CBCBCB; margin-top: 0.03in; font-weight: 500; }
+
+/* grid */
+.grid { flex: 1; min-height: 0; display: grid; grid-template-columns: 7.0in 7.9in 1fr; gap: 0.28in; }
+.col { display: flex; flex-direction: column; justify-content: space-between; gap: 0.2in; min-height: 0; }
+.card { background: #F6F6F6; border-radius: 16pt; padding: 0.19in 0.24in 0.22in; }
+.card.dark { background: #000000; color: #FFFFFF; }
+.card.grow { flex: 1; min-height: 0; }
+h2 { display: flex; align-items: center; gap: 11pt; font-size: 28pt; font-weight: 800; letter-spacing: -0.02em;
+  line-height: 1.1; margin-bottom: 0.11in; }
+h2 .n { display: inline-flex; align-items: center; justify-content: center; height: 36pt; min-width: 44pt;
+  padding: 0 7pt; background: #FFC043; color: #000000; border-radius: 9pt; font-size: 18pt; font-weight: 800;
+  letter-spacing: 0; }
+h2 .sub { margin-left: auto; font-size: 18pt; font-weight: 600; color: #757575; letter-spacing: 0; }
+.y { color: #FFC043; }
+
+/* problem / solution */
+.ps-h, .ps-r { display: grid; grid-template-columns: 1fr 28pt 1.08fr; align-items: center; column-gap: 8pt; }
+.ps-h { font-size: 16pt; font-weight: 700; color: #757575; text-transform: uppercase; letter-spacing: 0.06em;
+  padding-bottom: 5pt; }
+.ps-r { padding: 6pt 0; border-top: 1.5pt solid #E2E2E2; }
+.ps-r .p { color: #545454; font-weight: 500; }
+.ps-r .s { font-weight: 800; }
+.ps-r .ms { font-size: 22pt; justify-self: center; }
+
+/* objective */
+.chips { display: flex; gap: 10pt; margin-top: 0.12in; }
+.chips span { background: #FFC043; color: #000000; border-radius: 999pt; padding: 3pt 16pt;
+  font-weight: 800; font-size: 18pt; }
+
+/* feature rows */
+.rows { display: flex; flex-direction: column; gap: 0.12in; }
+.row, .tile { display: flex; align-items: flex-start; gap: 12pt; }
+.row { background: #FFFFFF; border-radius: 12pt; padding: 0.1in 0.14in; }
+.row b, .tile b { display: block; font-size: 20pt; font-weight: 800; letter-spacing: -0.015em; line-height: 1.15; }
+.row p, .tile p { line-height: 1.25; }
+.badge { flex: none; width: 40pt; height: 40pt; border-radius: 50%; background: #FFC043; color: #000000;
+  display: inline-flex; align-items: center; justify-content: center; margin-top: 2pt; }
+.badge .ms { font-size: 25pt; }
+
+/* impact tiles */
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 0.13in 0.18in; }
+.tile { background: #1C1C1C; border-radius: 12pt; padding: 0.1in 0.12in; }
+.tile p { color: #E2E2E2; }
+
+/* diagrams */
+.diagram-card { display: flex; flex-direction: column; padding-left: 0.16in; padding-right: 0.16in; }
+.fit { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
+svg.diagram { display: block; max-width: 100%; max-height: 100%; }
+svg.activity { width: 556pt; height: 985pt; }
+svg.arch { width: 526pt; height: 312pt; }
+
+/* progress */
+.progress { display: flex; flex-direction: column; }
+.phones { flex: 1; min-height: 0; display: flex; justify-content: space-between; align-items: center; gap: 0.15in; }
+.phones figure { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; }
+.phone { width: 100%; aspect-ratio: 900 / 2000; border: 5pt solid #000000; border-radius: 18pt; overflow: hidden;
+  background: #000000; }
+.phone img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+figcaption { margin-top: 6pt; font-weight: 800; font-size: 17pt; text-align: center; letter-spacing: -0.02em;
+  white-space: nowrap; }
+</style>
+</head>
+<body>
+<div class="poster">
+
+<header class="head">
+  <h1>A <span class="hl">Gender Aware</span> Multi Passenger Ride Pooling System</h1>
+  <div class="meta">
+    <div class="team">MD. Raisul Islam Mahi <span class="id">(22301052)</span><span class="dot">&middot;</span>MD. Tahmid Kabir <span class="id">(22301696)</span></div>
+    <div class="tag">Share the Route Share the Cost</div>
+  </div>
+  <div class="sup">Supervisor: Mr. Md. Aquib Azmain, Senior Lecturer<span class="dot">&middot;</span>Department of Computer Science and Engineering, BRAC University</div>
+</header>
+<main class="grid">
+  <div class="col">
+<section class="card">
+  <h2><span class="n">01</span><span class="tt">Abstract</span></h2>
+  <p>Most cars and CNGs in Dhaka carry one passenger, so rides cost more and roads stay jammed.
+  Our gender-aware system (rider app, driver app and server) pools people going the same way,
+  now or booked ahead, on one traffic-aware route with a shared fare.</p>
+</section>
+<section class="card">
+  <h2><span class="n">02</span><span class="tt">Problem &amp; Our Solution</span></h2>
+  <div class="ps">
+    <div class="ps-h"><span>Problem</span><span></span><span>Our solution</span></div>
+    <div class="ps-r"><span class="p">Most seats ride empty</span><span class="ms">arrow_forward</span><span class="s">Instant pooling</span></div><div class="ps-r"><span class="p">Solo rides cost a lot</span><span class="ms">arrow_forward</span><span class="s">One route, shared fare</span></div><div class="ps-r"><span class="p">Women feel unsafe</span><span class="ms">arrow_forward</span><span class="s">Female-only pools</span></div><div class="ps-r"><span class="p">No way to plan ahead</span><span class="ms">arrow_forward</span><span class="s">Advance booking</span></div><div class="ps-r"><span class="p">Detours and traffic</span><span class="ms">arrow_forward</span><span class="s">Traffic-aware route</span></div>
+  </div>
+</section>
+<section class="card dark">
+  <h2><span class="n">03</span><span class="tt">Project Objective</span></h2>
+  <p>Develop a smart ride-pooling platform that makes shared travel <b class="y">safe, efficient and
+  economical</b>, through both real-time and advance ride scheduling.</p>
+  <div class="chips"><span>Cheaper</span><span>Safer</span></div>
+</section>
+<section class="card">
+  <h2><span class="n">04</span><span class="tt">Planned Features</span></h2>
+  <div class="rows">
+    <div class="row"><span class="badge"><span class="ms">group</span></span><div><b>Instant Pooling</b><p>Join a pool heading your way, or start one.</p></div></div><div class="row"><span class="badge"><span class="ms">event_available</span></span><div><b>Advance Booking</b><p>Book up to 24 hours ahead; Appropiate riders are pooled for you.</p></div></div><div class="row"><span class="badge"><span class="ms">woman</span></span><div><b>Female-Only Pools</b><p>Women ride only with other women or choose regular pool.</p></div></div><div class="row"><span class="badge"><span class="ms">route</span></span><div><b>Combined Best Route</b><p>Real-time traffic aware at minimum cost.</p></div></div>
+  </div>
+</section></div>
+  <div class="col">
+<section class="card grow diagram-card">
+  <h2><span class="n">05</span><span class="tt">Activity Diagram</span><span class="sub">one shared ride</span></h2>
+  <div class="fit"><svg class="diagram activity" viewBox="0 0 556 985" xmlns="http://www.w3.org/2000/svg" style="font-family:Inter, 'Segoe UI', Arial, sans-serif"><defs><marker id="tip" viewBox="0 0 10 8" markerWidth="10" markerHeight="8" refX="10" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,4 L0,8 z" fill="#000000"/></marker></defs><rect x="0" y="0" width="556" height="985" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0"/><rect x="0" y="0" width="150" height="36" rx="0" fill="#000000" stroke="none" stroke-width="0"/><rect x="150" y="0" width="256" height="36" rx="0" fill="#E2E2E2" stroke="none" stroke-width="0"/><rect x="406" y="0" width="150" height="36" rx="0" fill="#FFC043" stroke="none" stroke-width="0"/><polyline points="150,36 150,985" fill="none" stroke="#CBCBCB" stroke-width="1.4" stroke-linejoin="round"/><polyline points="406,36 406,985" fill="none" stroke="#CBCBCB" stroke-width="1.4" stroke-linejoin="round"/><rect x="0" y="0" width="556" height="985" rx="0" fill="none" stroke="#000000" stroke-width="1.6"/><text x="75" y="18" font-size="18" font-weight="800" fill="#FFFFFF" text-anchor="middle" dominant-baseline="central">Rider</text><text x="278" y="18" font-size="18" font-weight="800" fill="#000000" text-anchor="middle" dominant-baseline="central">RidePool System</text><text x="481" y="18" font-size="18" font-weight="800" fill="#000000" text-anchor="middle" dominant-baseline="central">Driver</text><circle cx="75" cy="54" r="8" fill="#000000"/><circle cx="481" cy="54" r="8" fill="#000000"/><circle cx="278" cy="965" r="11" fill="#FFFFFF" stroke="#000000" stroke-width="1.8"/><circle cx="278" cy="965" r="6.5" fill="#000000"/><rect x="6.0" y="75.0" width="138.0" height="46.0" rx="8" fill="#000000" stroke="none" stroke-width="0"/><text x="75" y="88.5" font-size="16" font-weight="500" fill="#FFFFFF" text-anchor="middle" dominant-baseline="central">Enter pickup,</text><text x="75" y="107.5" font-size="16" font-weight="500" fill="#FFFFFF" text-anchor="middle" dominant-baseline="central">drop-off &amp; time</text><rect x="412.0" y="75.0" width="138.0" height="46.0" rx="8" fill="#FFC043" stroke="none" stroke-width="0"/><text x="481" y="88.5" font-size="16" font-weight="500" fill="#000000" text-anchor="middle" dominant-baseline="central">Go online &amp;</text><text x="481" y="107.5" font-size="16" font-weight="500" fill="#000000" text-anchor="middle" dominant-baseline="central">share location</text><rect x="173.0" y="152.0" width="210.0" height="46.0" rx="8" fill="#EEEEEE" stroke="#AFAFAF" stroke-width="1.2"/><text x="278" y="165.5" font-size="16" font-weight="500" fill="#000000" text-anchor="middle" dominant-baseline="central">Find pools on your route</text><text x="278" y="184.5" font-size="16" font-weight="500" fill="#545454" text-anchor="middle" dominant-baseline="central">(H3 grid + road times)</text><polygon points="278,216 328,236 278,256 228,236" fill="#FFFFFF" stroke="#000000" stroke-width="1.6"/><text x="278" y="236" font-size="16" font-weight="700" fill="#000000" text-anchor="middle" dominant-baseline="central">Match?</text><rect x="172.0" y="277.0" width="86.0" height="30.0" rx="8" fill="#EEEEEE" stroke="#AFAFAF" stroke-width="1.2"/><text x="215" y="292.0" font-size="16" font-weight="500" fill="#000000" text-anchor="middle" dominant-baseline="central">Join pool</text><rect x="298.0" y="277.0" width="86.0" height="30.0" rx="8" fill="#EEEEEE" stroke="#AFAFAF" stroke-width="1.2"/><text x="341" y="292.0" font-size="16" font-weight="500" fill="#000000" text-anchor="middle" dominant-baseline="central">New pool</text><polygon points="278,337 293,352 278,367 263,352" fill="#FFFFFF" stroke="#000000" stroke-width="1.6"/><rect x="295.0" y="376.0" width="106.0" height="46.0" rx="8" fill="#EEEEEE" stroke="#AFAFAF" stroke-width="1.2"/><text x="348" y="389.5" font-size="16" font-weight="500" fill="#000000" text-anchor="middle" dominant-baseline="central">Wait until</text><text x="348" y="408.5" font-size="16" font-weight="500" fill="#000000" text-anchor="middle" dominant-baseline="central">pickup time</text><rect x="173.0" y="445.0" width="210.0" height="30.0" rx="8" fill="#EEEEEE" stroke="#AFAFAF" stroke-width="1.2"/><text x="278" y="460.0" font-size="16" font-weight="500" fill="#000000" text-anchor="middle" dominant-baseline="central">Offer to nearby drivers</text><rect x="412.0" y="437.0" width="138.0" height="46.0" rx="8" fill="#FFC043" stroke="none" stroke-width="0"/><text x="481" y="450.5" font-size="16" font-weight="500" fill="#000000" text-anchor="middle" dominant-baseline="central">Get offer,</text><text x="481" y="469.5" font-size="16" font-weight="500" fill="#000000" text-anchor="middle" dominant-baseline="central">check stops</text><polygon points="481,506 536,526 481,546 426,526" fill="#FFFFFF" stroke="#000000" stroke-width="1.6"/><text x="481" y="526" font-size="16" font-weight="700" fill="#000000" text-anchor="middle" dominant-baseline="central">Accept?</text><rect x="173.0" y="577.0" width="210.0" height="30.0" rx="8" fill="#EEEEEE" stroke="#AFAFAF" stroke-width="1.2"/><text x="278" y="592.0" font-size="16" font-weight="500" fill="#000000" text-anchor="middle" dominant-baseline="central">Assign driver</text><rect x="6.0" y="635.0" width="138.0" height="46.0" rx="8" fill="#000000" stroke="none" stroke-width="0"/><text x="75" y="648.5" font-size="16" font-weight="500" fill="#FFFFFF" text-anchor="middle" dominant-baseline="central">Track driver</text><text x="75" y="667.5" font-size="16" font-weight="500" fill="#FFFFFF" text-anchor="middle" dominant-baseline="central">live on map</text><rect x="412.0" y="635.0" width="138.0" height="46.0" rx="8" fill="#FFC043" stroke="none" stroke-width="0"/><text x="481" y="648.5" font-size="16" font-weight="500" fill="#000000" text-anchor="middle" dominant-baseline="central">Pick up &amp;</text><text x="481" y="667.5" font-size="16" font-weight="500" fill="#000000" text-anchor="middle" dominant-baseline="central">drop off riders</text><rect x="412.0" y="701.0" width="138.0" height="30.0" rx="8" fill="#FFC043" stroke="none" stroke-width="0"/><text x="481" y="716.0" font-size="16" font-weight="500" fill="#000000" text-anchor="middle" dominant-baseline="central">Complete ride</text><rect x="173.0" y="761.0" width="210.0" height="30.0" rx="8" fill="#EEEEEE" stroke="#AFAFAF" stroke-width="1.2"/><text x="278" y="776.0" font-size="16" font-weight="500" fill="#000000" text-anchor="middle" dominant-baseline="central">Split the fare</text><rect x="6.0" y="819.0" width="138.0" height="46.0" rx="8" fill="#000000" stroke="none" stroke-width="0"/><text x="75" y="832.5" font-size="16" font-weight="500" fill="#FFFFFF" text-anchor="middle" dominant-baseline="central">Pay fare:</text><text x="75" y="851.5" font-size="16" font-weight="500" fill="#FFFFFF" text-anchor="middle" dominant-baseline="central">wallet or cash</text><rect x="6.0" y="895.0" width="138.0" height="30.0" rx="8" fill="#000000" stroke="none" stroke-width="0"/><text x="75" y="910.0" font-size="16" font-weight="500" fill="#FFFFFF" text-anchor="middle" dominant-baseline="central">Rate driver</text><rect x="412.0" y="895.0" width="138.0" height="30.0" rx="8" fill="#FFC043" stroke="none" stroke-width="0"/><text x="481" y="910.0" font-size="16" font-weight="500" fill="#000000" text-anchor="middle" dominant-baseline="central">Rate riders</text><polyline points="75,62 75,75.0" fill="none" stroke="#000000" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#tip)"/><polyline points="481,62 481,75.0" fill="none" stroke="#000000" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#tip)"/><polyline points="75,121.0 75,134 278,134 278,152.0" fill="none" stroke="#000000" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#tip)"/><polyline points="278,198.0 278,216" fill="none" stroke="#000000" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#tip)"/><polyline points="228,236 215,236 215,277.0" fill="none" stroke="#000000" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#tip)"/><polyline points="328,236 341,236 341,277.0" fill="none" stroke="#000000" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#tip)"/><text x="224" y="224" font-size="16" font-weight="500" fill="#545454" text-anchor="end" dominant-baseline="central">[yes]</text><text x="332" y="224" font-size="16" font-weight="500" fill="#545454" text-anchor="start" dominant-baseline="central">[no]</text><polyline points="215,307.0 215,322 278,322 278,337" fill="none" stroke="#000000" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#tip)"/><polyline points="341,307.0 341,322 278,322" fill="none" stroke="#000000" stroke-width="1.5" stroke-linejoin="round"/><polyline points="293,352 348,352 348,376.0" fill="none" stroke="#000000" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#tip)"/><text x="297" y="340" font-size="16" font-weight="500" fill="#545454" text-anchor="start" dominant-baseline="central">[scheduled]</text><polyline points="278,367 278,445.0" fill="none" stroke="#000000" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#tip)"/><text x="271" y="410" font-size="16" font-weight="500" fill="#545454" text-anchor="end" dominant-baseline="central">[ride now]</text><polyline points="348,422.0 348,445" fill="none" stroke="#000000" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#tip)"/><polyline points="383.0,460 412.0,460" fill="none" stroke="#000000" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#tip)"/><polyline points="481,121.0 481,437.0" fill="none" stroke="#000000" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#tip)"/><text x="488" y="262" font-size="16" font-weight="500" fill="#545454" text-anchor="start" dominant-baseline="central">waiting</text><text x="488" y="281" font-size="16" font-weight="500" fill="#545454" text-anchor="start" dominant-baseline="central">for</text><text x="488" y="300" font-size="16" font-weight="500" fill="#545454" text-anchor="start" dominant-baseline="central">offers</text><polyline points="481,483.0 481,506" fill="none" stroke="#000000" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#tip)"/><polyline points="426,526 362,526 362,475" fill="none" stroke="#000000" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#tip)"/><text x="368" y="514" font-size="16" font-weight="500" fill="#545454" text-anchor="start" dominant-baseline="central">[no]</text><polyline points="481,546 481,562 278,562 278,577.0" fill="none" stroke="#000000" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#tip)"/><text x="487" y="555" font-size="16" font-weight="500" fill="#545454" text-anchor="start" dominant-baseline="central">[yes]</text><polyline points="278,607.0 278,620 75,620 75,635.0" fill="none" stroke="#000000" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#tip)"/><polyline points="278,620 481,620 481,635.0" fill="none" stroke="#000000" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#tip)"/><polyline points="481,681.0 481,701.0" fill="none" stroke="#000000" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#tip)"/><polyline points="75,681.0 75,746 278,746" fill="none" stroke="#000000" stroke-width="1.5" stroke-linejoin="round"/><polyline points="481,731.0 481,746 278,746 278,761.0" fill="none" stroke="#000000" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#tip)"/><polyline points="278,791.0 278,804 75,804 75,819.0" fill="none" stroke="#000000" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#tip)"/><polyline points="75,865.0 75,895.0" fill="none" stroke="#000000" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#tip)"/><polyline points="75,880 481,880 481,895.0" fill="none" stroke="#000000" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#tip)"/><polyline points="75,925.0 75,940 278,940 278,954" fill="none" stroke="#000000" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#tip)"/><polyline points="481,925.0 481,940 278,940" fill="none" stroke="#000000" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
+</section></div>
+  <div class="col">
+<section class="card">
+  <h2><span class="n">06</span><span class="tt">System Architecture</span></h2>
+  <div class="fit"><svg class="diagram arch" viewBox="0 0 526 312" xmlns="http://www.w3.org/2000/svg" style="font-family:Inter, 'Segoe UI', Arial, sans-serif"><defs><marker id="tip" viewBox="0 0 10 8" markerWidth="10" markerHeight="8" refX="10" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,4 L0,8 z" fill="#000000"/></marker></defs><rect x="22.0" y="22.0" width="151.0" height="50.0" rx="8" fill="#000000" stroke="none" stroke-width="0"/><text x="97.5" y="37.5" font-size="18" font-weight="800" fill="#FFFFFF" text-anchor="middle" dominant-baseline="central">Rider App</text><text x="97.5" y="56.5" font-size="16" font-weight="500" fill="#CBCBCB" text-anchor="middle" dominant-baseline="central">React Native</text><rect x="187.0" y="22.0" width="151.0" height="50.0" rx="8" fill="#FFC043" stroke="none" stroke-width="0"/><text x="262.5" y="37.5" font-size="18" font-weight="800" fill="#000000" text-anchor="middle" dominant-baseline="central">Driver App</text><text x="262.5" y="56.5" font-size="16" font-weight="500" fill="#333333" text-anchor="middle" dominant-baseline="central">React Native</text><rect x="22.0" y="100.0" width="316.0" height="92.0" rx="8" fill="#FFFFFF" stroke="#000000" stroke-width="2"/><text x="180" y="117.5" font-size="18" font-weight="800" fill="#000000" text-anchor="middle" dominant-baseline="central">RidePool Server</text><text x="180" y="136.5" font-size="16" font-weight="500" fill="#333333" text-anchor="middle" dominant-baseline="central">Node.js · Express · TypeScript</text><text x="180" y="155.5" font-size="16" font-weight="500" fill="#333333" text-anchor="middle" dominant-baseline="central">routes → controllers → services</text><text x="180" y="174.5" font-size="16" font-weight="500" fill="#333333" text-anchor="middle" dominant-baseline="central">matching · fares · wallet · booking</text><rect x="22.0" y="220.0" width="316.0" height="56.0" rx="8" fill="#EEEEEE" stroke="#AFAFAF" stroke-width="1.2"/><text x="180" y="238.5" font-size="18" font-weight="800" fill="#000000" text-anchor="middle" dominant-baseline="central">Supabase</text><text x="180" y="257.5" font-size="16" font-weight="500" fill="#333333" text-anchor="middle" dominant-baseline="central">PostgreSQL + PostGIS · Auth · Realtime</text><text x="444" y="86" font-size="16" font-weight="700" fill="#545454" text-anchor="middle" dominant-baseline="central">External services</text><rect x="362.0" y="101.0" width="164.0" height="36.0" rx="8" fill="#FFFFFF" stroke="#757575" stroke-width="1.3"/><text x="444" y="119.0" font-size="16" font-weight="500" fill="#000000" text-anchor="middle" dominant-baseline="central">OSRM road times</text><rect x="362.0" y="143.67" width="164.0" height="36.0" rx="8" fill="#FFFFFF" stroke="#757575" stroke-width="1.3"/><text x="444" y="161.67" font-size="16" font-weight="500" fill="#000000" text-anchor="middle" dominant-baseline="central">Google Maps</text><rect x="362.0" y="186.33" width="164.0" height="36.0" rx="8" fill="#FFFFFF" stroke="#757575" stroke-width="1.3"/><text x="444" y="204.33" font-size="16" font-weight="500" fill="#000000" text-anchor="middle" dominant-baseline="central">Firebase push</text><rect x="362.0" y="229.0" width="164.0" height="36.0" rx="8" fill="#FFFFFF" stroke="#757575" stroke-width="1.3" stroke-dasharray="6 4"/><text x="444" y="247.0" font-size="16" font-weight="500" fill="#000000" text-anchor="middle" dominant-baseline="central">Payment gateway</text><polyline points="97.5,72 97.5,100" fill="none" stroke="#000000" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#tip)"/><polyline points="262.5,72 262.5,100" fill="none" stroke="#000000" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#tip)"/><text x="180" y="86" font-size="16" font-weight="500" fill="#545454" text-anchor="middle" dominant-baseline="central">HTTPS + JWT</text><polyline points="100,192 100,220" fill="none" stroke="#000000" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#tip)"/><text x="108" y="206" font-size="16" font-weight="500" fill="#545454" text-anchor="start" dominant-baseline="central">atomic SQL functions</text><polyline points="338,146 346,146" fill="none" stroke="#000000" stroke-width="1.5" stroke-linejoin="round"/><polyline points="346,119 346,247" fill="none" stroke="#000000" stroke-width="1.5" stroke-linejoin="round"/><polyline points="346,119 362,119" fill="none" stroke="#000000" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#tip)"/><polyline points="346,161.67 362,161.67" fill="none" stroke="#000000" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#tip)"/><polyline points="346,204.33 362,204.33" fill="none" stroke="#000000" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#tip)"/><polyline points="346,247 362,247" fill="none" stroke="#000000" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#tip)"/><polyline points="22,248 10,248 10,8 262.5,8 262.5,22" fill="none" stroke="#000000" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#tip)" stroke-dasharray="7 5"/><polyline points="97.5,8 97.5,22" fill="none" stroke="#000000" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#tip)" stroke-dasharray="7 5"/><rect x="0.5" y="46" width="19.0" height="176" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0"/><text x="10" y="134" font-size="16" font-weight="600" fill="#545454" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 10 134)">Realtime: live updates</text><polyline points="22,296 58,296" fill="none" stroke="#000000" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#tip)"/><text x="64" y="296" font-size="16" font-weight="500" fill="#545454" text-anchor="start" dominant-baseline="central">request</text><polyline points="150,296 186,296" fill="none" stroke="#000000" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#tip)" stroke-dasharray="7 5"/><text x="192" y="296" font-size="16" font-weight="500" fill="#545454" text-anchor="start" dominant-baseline="central">live update</text><rect x="300" y="289" width="26" height="14" rx="3" fill="none" stroke="#757575" stroke-width="1.3" stroke-dasharray="6 4"/><text x="332" y="296" font-size="16" font-weight="500" fill="#545454" text-anchor="start" dominant-baseline="central">planned</text></svg></div>
+</section>
+<section class="card dark">
+  <h2><span class="n">07</span><span class="tt">Why It Matters</span></h2>
+  <div class="tiles">
+    <div class="tile"><span class="badge"><span class="ms">savings</span></span><div><b>Economic</b><p>Riders pay less; routing runs on free, open tools.</p></div></div><div class="tile"><span class="badge"><span class="ms">eco</span></span><div><b>Environmental</b><p>Fewer cars on the road: less fuel and CO<sub>2</sub>.</p></div></div><div class="tile"><span class="badge"><span class="ms">location_city</span></span><div><b>For Dhaka</b><p>Made for both CARS and CNGS, eases traffic and fuel.</p></div></div><div class="tile"><span class="badge"><span class="ms">verified_user</span></span><div><b>Safer Travel</b><p>Women can share rides with confidence.</p></div></div>
+  </div>
+</section>
+<section class="card grow progress">
+  <h2><span class="n">08</span><span class="tt">Current Progress</span></h2>
+  <div class="phones">
+    <figure><div class="phone"><img src="screenshots/ride-options.jpg" alt="Ride Options"></div><figcaption>Ride Options</figcaption></figure><figure><div class="phone"><img src="screenshots/available-pools.jpg" alt="Available Pools"></div><figcaption>Available Pools</figcaption></figure><figure><div class="phone"><img src="screenshots/trip-progress.jpg" alt="Trip Progress"></div><figcaption>Trip Progress</figcaption></figure><figure><div class="phone"><img src="screenshots/schedule-ride.jpg" alt="Schedule Ride"></div><figcaption>Schedule Ride</figcaption></figure>
+  </div>
+</section></div>
+</main>
+</div>
+</body>
+</html>

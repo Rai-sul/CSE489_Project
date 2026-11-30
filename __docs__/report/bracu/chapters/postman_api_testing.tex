@@ -1,0 +1,329 @@
+% ---------------------------------------------------------------------------
+% API testing with Postman -- generated from the Newman run of 2026-09-26
+% Collection: "RidePool API Test Suite" (Postman workspace "RidePool")
+% Include with \input{chapters/postman_api_testing.tex}
+% ---------------------------------------------------------------------------
+
+\section{API Testing with Postman}
+\label{sec:postman-testing}
+
+The REST API documented in the project's API reference was tested with
+Postman. A collection called \emph{RidePool API Test Suite} was built with one
+request per test case. Each request has a Postman test script that checks the
+HTTP status code, the JSON response format and, for the RidePool server, that
+the response arrives within 3 seconds. The collection was run from start to
+finish with Newman, Postman's command-line runner, against the RidePool server
+running locally. The server was connected to the project's Supabase database.
+The same collection also calls the Google Maps Platform APIs that the server
+uses for routing, directions, place search and geocoding. Table~\ref{tab:pm-env}
+shows the test environment.
+
+\begin{table}[H]
+  \centering
+  \footnotesize
+  \caption{Postman test environment}
+  \label{tab:pm-env}
+  \begin{tabularx}{\textwidth}{@{}lL@{}}
+    \toprule
+    \textbf{Item} & \textbf{Value} \\
+    \midrule
+    Test tool & Postman collection (format v2.1), run with Newman 6.2.2 \\
+    Date of run & Sat, 26 Sep 2026 11:39:55 UTC \\
+    Server & RidePool backend (Node.js v22.19.0, Express 5), \nolinkurl{http://localhost:3000}, MVP mode (in-memory cache) \\
+    Database & Supabase (PostgreSQL), live project \\
+    Test user & One rider account created for testing through \nolinkurl{POST /api/auth/register} \\
+    Test locations & Merul Badda (23.7730, 90.4254) to Gulshan~2 (23.7925, 90.4078), via (23.7806, 90.4193); Dhanmondi (23.7561, 90.3750) \\
+    Google APIs & Routes API, legacy Directions API, Places API (New), Geocoding API, called with the server's API key \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Summary of Results}
+\label{subsec:pm-summary}
+
+The collection has 69 requests in six groups. All 69 requests
+got a response, and none failed at the network level. Out of 197 assertions,
+183 passed and 14 failed, a pass rate of 92.9\%.
+The whole run took 18.8~s. The average response time was 196~ms over all
+requests, and 193~ms (maximum 984~ms) for the RidePool server alone.
+Table~\ref{tab:pm-summary} gives the results for each group.
+
+\begin{table}[H]
+  \centering
+  \footnotesize
+  \caption{Postman test results by group}
+  \label{tab:pm-summary}
+  \begin{tabularx}{\textwidth}{@{}cLccccc@{}}
+    \toprule
+    \textbf{\#} & \textbf{Test group} & \textbf{Requests} & \textbf{Assertions} & \textbf{Passed} & \textbf{Failed} & \textbf{Avg.\ time (ms)} \\
+    \midrule
+    1 & Health \& Monitoring & 4 & 8 & 8 & 0 & 199 \\
+    2 & Access Control (no token) & 21 & 63 & 63 & 0 & 15 \\
+    3 & Input Validation & 7 & 20 & 20 & 0 & 6 \\
+    4 & Authenticated Rider Flow & 25 & 74 & 73 & 1 & 352 \\
+    5 & Google Maps Platform & 6 & 15 & 2 & 13 & 226 \\
+    6 & Server Map \& Route Endpoints & 6 & 17 & 17 & 0 & 368 \\
+    \midrule
+     & \textbf{Total} & \textbf{69} & \textbf{197} & \textbf{183} & \textbf{14} & \textbf{196} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Of the 14 failed assertions, 13 are in the Google Maps Platform group.
+Google refused all six of those calls, and the responses that give a reason
+say that billing is not enabled on the Google Cloud project
+(Section~\ref{subsec:pm-google}). The last failure is in
+\nolinkurl{GET /api/rides/history}. It returned status 200, but its body is
+\texttt{\{"rides": []\}} instead of the standard \texttt{\{success, data\}} format.
+All other RidePool endpoints behaved as expected.
+
+\subsection{Health and Access Control}
+\label{subsec:pm-access}
+
+Table~\ref{tab:pm-health} covers the health endpoints and the login check.
+The readiness check reported the database as \texttt{healthy}
+(latency 546~ms) and the cache as \texttt{healthy}.
+Every protected endpoint that was called without a token, or with a fake
+token, returned \textbf{401 Unauthorized} and a JSON error message. This
+includes the ride, pool, wallet, payment, driver and analytics endpoints. No
+data was returned. These 401 responses have the form \texttt{\{"error": "..."\}}.
+This differs from the \texttt{\{success, error: \{code, message\}\}}
+format given in the API reference.
+
+\begin{table}[H]
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{4pt}
+  \caption{Health check results}
+  \label{tab:pm-health}
+  \begin{tabularx}{\textwidth}{@{}l l p{3.6cm} L c c r c c@{}}
+    \toprule
+    \textbf{ID} & \textbf{Method} & \textbf{Endpoint} & \textbf{Test case} & \textbf{Exp.} & \textbf{Got} & \textbf{ms} & \textbf{Asserts} & \textbf{Result} \\
+    \midrule
+    H-01 & GET & \nolinkurl{/health/live} & Liveness & 200 & 200 & 25 & 2/2 & Pass \\
+    H-02 & GET & \nolinkurl{/health/ready} & Readiness & 200 & 200 & 556 & 2/2 & Pass \\
+    H-03 & GET & \nolinkurl{/health} & Health (root) & 200 & 200 & 208 & 2/2 & Pass \\
+    H-04 & GET & \nolinkurl{/health/cache} & Cache stats & 200 & 200 & 5 & 2/2 & Pass \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{4pt}
+  \caption{Access control results (requests without a valid token)}
+  \label{tab:pm-access}
+  \begin{tabularx}{\textwidth}{@{}l l p{3.6cm} L c c r c c@{}}
+    \toprule
+    \textbf{ID} & \textbf{Method} & \textbf{Endpoint} & \textbf{Test case} & \textbf{Exp.} & \textbf{Got} & \textbf{ms} & \textbf{Asserts} & \textbf{Result} \\
+    \midrule
+    AC-01 & GET & \nolinkurl{/api/auth/me} & Auth: current user without token & 401 & 401 & 7 & 3/3 & Pass \\
+    AC-02 & GET & \nolinkurl{/api/users/profile} & Users: profile without token & 401 & 401 & 6 & 3/3 & Pass \\
+    AC-03 & GET & \nolinkurl{/api/users/notifications} & Users: notifications without token & 401 & 401 & 7 & 3/3 & Pass \\
+    AC-04 & GET & \nolinkurl{/api/pools/search} & Pools: search without token & 401 & 401 & 7 & 3/3 & Pass \\
+    AC-05 & GET & \nolinkurl{/api/advance-bookings} & Advance bookings: list without token & 401 & 401 & 7 & 3/3 & Pass \\
+    AC-06 & GET & \nolinkurl{/api/rides/estimate} & Rides: estimate without token & 401 & 401 & 8 & 3/3 & Pass \\
+    AC-07 & GET & \nolinkurl{/api/rides/history} & Rides: history without token & 401 & 401 & 5 & 3/3 & Pass \\
+    AC-08 & GET & \nolinkurl{/api/driver/status} & Driver: status without token & 401 & 401 & 6 & 3/3 & Pass \\
+    AC-09 & GET & \nolinkurl{/api/driver/available-pools} & Driver: available pools without token & 401 & 401 & 4 & 3/3 & Pass \\
+    AC-10 & GET & \nolinkurl{/api/wallet/balance} & Wallet: balance without token & 401 & 401 & 5 & 3/3 & Pass \\
+    AC-11 & GET & \nolinkurl{/api/payments/history} & Payments: history without token & 401 & 401 & 5 & 3/3 & Pass \\
+    AC-12 & GET & \nolinkurl{/api/promos/active} & Promos: active without token & 401 & 401 & 7 & 3/3 & Pass \\
+    AC-13 & GET & \nolinkurl{/api/priyo-sathi} & Priyo Sathi: list without token & 401 & 401 & 5 & 3/3 & Pass \\
+    AC-14 & GET & \nolinkurl{/api/messages/conversations} & Messages: conversations without token & 401 & 401 & 5 & 3/3 & Pass \\
+    AC-15 & GET & \nolinkurl{/api/ratings/me} & Ratings: mine without token & 401 & 401 & 5 & 3/3 & Pass \\
+    AC-16 & GET & \nolinkurl{/api/saved-places} & Saved places: list without token & 401 & 401 & 5 & 3/3 & Pass \\
+    AC-17 & GET & \nolinkurl{/api/offline/status} & Offline: status without token & 401 & 401 & 5 & 3/3 & Pass \\
+    AC-18 & POST & \nolinkurl{/api/navigation/deep-link} & Navigation: deep link without token & 401 & 401 & 6 & 3/3 & Pass \\
+    AC-19 & GET & \nolinkurl{/api/analytics/dashboard} & Analytics: dashboard without token & 401 & 401 & 3 & 3/3 & Pass \\
+    AC-20 & GET & \nolinkurl{/api/users/profile} & Profile with invalid token & 401 & 401 & 6 & 3/3 & Pass \\
+    AC-21 & GET & \nolinkurl{/api/wallet/balance} & Wallet with invalid token & 401 & 401 & 206 & 3/3 & Pass \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Input Validation}
+\label{subsec:pm-validation}
+
+Wrong input is rejected before any business logic or database call runs.
+Examples are a malformed email, a password weaker than the rules allow,
+incomplete driver fields and a missing refresh token. Each returns
+\textbf{400 Bad Request} with the standard error format and a Zod
+\texttt{details} list (Table~\ref{tab:pm-validation}).
+
+\begin{table}[H]
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{4pt}
+  \caption{Input validation results}
+  \label{tab:pm-validation}
+  \begin{tabularx}{\textwidth}{@{}l l p{3.6cm} L c c r c c@{}}
+    \toprule
+    \textbf{ID} & \textbf{Method} & \textbf{Endpoint} & \textbf{Test case} & \textbf{Exp.} & \textbf{Got} & \textbf{ms} & \textbf{Asserts} & \textbf{Result} \\
+    \midrule
+    V-01 & POST & \nolinkurl{/api/auth/login} & Login: malformed email & 400 & 400 & 6 & 3/3 & Pass \\
+    V-02 & POST & \nolinkurl{/api/auth/login} & Login: missing password & 400 & 400 & 7 & 3/3 & Pass \\
+    V-03 & POST & \nolinkurl{/api/auth/register} & Register: weak password & 400 & 400 & 7 & 3/3 & Pass \\
+    V-04 & POST & \nolinkurl{/api/auth/register} & Register: partial driver fields & 400 & 400 & 6 & 3/3 & Pass \\
+    V-05 & POST & \nolinkurl{/api/auth/reset-password} & Reset password: malformed email & 400 & 400 & 7 & 3/3 & Pass \\
+    V-06 & POST & \nolinkurl{/api/auth/refresh} & Refresh: missing token & 400 & 400 & 6 & 3/3 & Pass \\
+    V-07 & GET & \nolinkurl{/api/does-not-exist} & Unknown route & 404 & 404 & 4 & 2/2 & Pass \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Signed-in Rider Flow}
+\label{subsec:pm-rider}
+
+The test rider signed in and received a JWT access token. The token was
+stored in a Postman variable and sent with the next 23 requests. The
+rider then signed out. Every read endpoint returned 200 with the rider's data.
+The pool search ran the H3 matching and returned no pools, because none were
+open near the test route. It then suggested creating a pool or searching a
+wider area. The server rejected a negative wallet withdrawal, an unknown
+vehicle type and a badly formed pool ID with 400. It returned 404 for a pool ID
+that does not exist (Table~\ref{tab:pm-rider}).
+
+\begin{table}[H]
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{4pt}
+  \caption{Signed-in rider flow results}
+  \label{tab:pm-rider}
+  \begin{tabularx}{\textwidth}{@{}l l p{3.6cm} L c c r c c@{}}
+    \toprule
+    \textbf{ID} & \textbf{Method} & \textbf{Endpoint} & \textbf{Test case} & \textbf{Exp.} & \textbf{Got} & \textbf{ms} & \textbf{Asserts} & \textbf{Result} \\
+    \midrule
+    R-01 & POST & \nolinkurl{/api/auth/login} & Login (test rider) & 200 & 200 & 573 & 2/2 & Pass \\
+    R-02 & GET & \nolinkurl{/api/auth/me} & Current user & 200 & 200 & 302 & 3/3 & Pass \\
+    R-03 & GET & \nolinkurl{/api/users/profile} & Get profile & 200 & 200 & 224 & 3/3 & Pass \\
+    R-04 & GET & \nolinkurl{/api/users/notifications} & Notifications & 200 & 200 & 522 & 3/3 & Pass \\
+    R-05 & GET & \nolinkurl{/api/users/notifications/preferences} & Notification preferences & 200 & 200 & 256 & 3/3 & Pass \\
+    R-06 & GET & \nolinkurl{/api/rides/estimate} & Ride estimate (Gulshan trip) & 200 & 200 & 984 & 4/4 & Pass \\
+    R-07 & GET & \nolinkurl{/api/pools/search} & Search pools (H3 matching) & 200 & 200 & 522 & 3/3 & Pass \\
+    R-08 & GET & \nolinkurl{/api/pools/search} & Search pools: bad vehicle type & 400 & 400 & 9 & 3/3 & Pass \\
+    R-09 & GET & \nolinkurl{/api/rides/history} & Ride history & 200 & 200 & 243 & 2/3 & \textbf{Fail} \\
+    R-10 & GET & \nolinkurl{/api/advance-bookings} & Advance bookings & 200 & 200 & 266 & 3/3 & Pass \\
+    R-11 & GET & \nolinkurl{/api/wallet/balance} & Wallet balance & 200 & 200 & 487 & 3/3 & Pass \\
+    R-12 & GET & \nolinkurl{/api/wallet/transactions} & Wallet transactions & 200 & 200 & 642 & 3/3 & Pass \\
+    R-13 & POST & \nolinkurl{/api/wallet/withdraw} & Wallet: withdraw negative amount & 400 & 400 & 238 & 3/3 & Pass \\
+    R-14 & GET & \nolinkurl{/api/payments/history} & Payment history & 200 & 200 & 437 & 3/3 & Pass \\
+    R-15 & GET & \nolinkurl{/api/promos/active} & Active promos & 200 & 200 & 329 & 3/3 & Pass \\
+    R-16 & GET & \nolinkurl{/api/priyo-sathi} & Priyo Sathi companions & 200 & 200 & 221 & 3/3 & Pass \\
+    R-17 & GET & \nolinkurl{/api/messages/conversations} & Conversations & 200 & 200 & 227 & 3/3 & Pass \\
+    R-18 & GET & \nolinkurl{/api/messages/unread-count} & Unread messages & 200 & 200 & 201 & 3/3 & Pass \\
+    R-19 & GET & \nolinkurl{/api/ratings/me} & My ratings & 200 & 200 & 437 & 3/3 & Pass \\
+    R-20 & GET & \nolinkurl{/api/saved-places} & Saved places & 200 & 200 & 181 & 3/3 & Pass \\
+    R-21 & GET & \nolinkurl{/api/offline/status} & Offline sync status & 200 & 200 & 739 & 3/3 & Pass \\
+    R-22 & POST & \nolinkurl{/api/navigation/deep-link} & Navigation deep link & 200 & 200 & 10 & 3/3 & Pass \\
+    R-23 & GET & \nolinkurl{/api/pools/not-a-uuid} & Pool detail: invalid id & 400 & 400 & 7 & 3/3 & Pass \\
+    R-24 & GET & \nolinkurl{/api/pools/00000000-0000-4000-8000-000000000000} & Pool detail: unknown id & 404 & 404 & 561 & 3/3 & Pass \\
+    R-25 & POST & \nolinkurl{/api/auth/logout} & Logout & 200 & 200 & 180 & 2/2 & Pass \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Google Maps Platform APIs}
+\label{subsec:pm-google}
+
+Table~\ref{tab:pm-google} shows the Google API calls. The Directions call
+went to the Routes API \texttt{computeRoutes} endpoint, which is the one the
+server uses, and to the older Directions API. The route matrix, place search
+and reverse geocoding calls were also tested. Each request used the same
+request format and field mask as the server code. \textbf{None of the Google
+calls succeeded.} The Routes API and Places API (New) returned HTTP 403
+\texttt{PERMISSION\_DENIED}. The older Directions and Geocoding APIs returned
+HTTP 200 with status \texttt{REQUEST\_DENIED}. The route matrix, Directions
+and Geocoding responses gave the reason: billing is not enabled on the Google
+Cloud project that owns the server's API key. The \texttt{computeRoutes} and
+Places responses only said that the caller does not have permission. Because
+all six calls used the same key and project, the same billing problem is the
+most likely cause.
+
+\begin{table}[H]
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{4pt}
+  \caption{Google Maps Platform API results}
+  \label{tab:pm-google}
+  \begin{tabularx}{\textwidth}{@{}l p{3.4cm} l c L r c c@{}}
+    \toprule
+    \textbf{ID} & \textbf{Google API call} & \textbf{Method} & \textbf{HTTP} & \textbf{Google status / reason} & \textbf{ms} & \textbf{Asserts} & \textbf{Result} \\
+    \midrule
+    G-01 & Routes API: computeRoutes & POST & 403 & PERMISSION\_DENIED: The caller does not have permission & 349 & 0/3 & \textbf{Fail} \\
+    G-02 & Routes API: computeRouteMatrix & POST & 403 & PERMISSION\_DENIED: billing not enabled on the project & 114 & 0/2 & \textbf{Fail} \\
+    G-03 & Directions API (legacy) & GET & 200 & REQUEST\_DENIED: billing not enabled on the project & 205 & 1/3 & \textbf{Fail} \\
+    G-04 & Places API (New): autocomplete & POST & 403 & PERMISSION\_DENIED: The caller does not have permission & 461 & 0/2 & \textbf{Fail} \\
+    G-05 & Places API (New): place location & GET & 403 & PERMISSION\_DENIED: The caller does not have permission & 107 & 0/2 & \textbf{Fail} \\
+    G-06 & Geocoding API: reverse geocode & GET & 200 & REQUEST\_DENIED: billing not enabled on the project & 122 & 1/3 & \textbf{Fail} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Server Route and Map Endpoints}
+\label{subsec:pm-fallback}
+
+The group in Table~\ref{tab:pm-maps} checks how the RidePool server behaves
+while Google is unavailable. The server did not crash or return an error.
+It fell back to its own estimates, as it was designed to do:
+
+\begin{itemize}
+  \item \textbf{Ride estimate, Merul Badda to Gulshan~2 (CAR):} 2.8~km,
+        27~min, Tk~147 for a solo ride and
+        Tk~55 per person when shared by two. The
+        \texttt{route} field was \texttt{null} (no road line).
+  \item \textbf{Ride estimate, Dhanmondi to Gulshan~2 (CNG):} 5.2~km,
+        50~min, Tk~209 solo and
+        Tk~79 per person when shared. The \texttt{route} field was
+        \texttt{null}.
+  \item \textbf{Place suggestions for \enquote{Gulshan}:} 0 suggestions returned.
+  \item \textbf{Reverse address lookup:} address \texttt{null}.
+  \item \textbf{Navigation deep link:} a Google Maps URL was built with no API
+        call, so this feature works without billing.
+\end{itemize}
+
+These results show that routing degrades safely: fares and travel times are
+still estimated from straight-line distance. Road-following route lines,
+live traffic, place search and address lookup need billing to be enabled on
+the Google Cloud project, and those tests should then be run again.
+
+\begin{table}[H]
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{4pt}
+  \caption{Server route and map endpoint results}
+  \label{tab:pm-maps}
+  \begin{tabularx}{\textwidth}{@{}l l p{3.6cm} L c c r c c@{}}
+    \toprule
+    \textbf{ID} & \textbf{Method} & \textbf{Endpoint} & \textbf{Test case} & \textbf{Exp.} & \textbf{Got} & \textbf{ms} & \textbf{Asserts} & \textbf{Result} \\
+    \midrule
+    M-01 & POST & \nolinkurl{/api/auth/login} & Login (test rider) & 200 & 200 & 409 & 2/2 & Pass \\
+    M-02 & GET & \nolinkurl{/api/maps/suggestions} & Place suggestions: \enquote{Gulshan} & 200 & 200 & 879 & 3/3 & Pass \\
+    M-03 & GET & \nolinkurl{/api/maps/address} & Reverse address lookup & 200 & 200 & 400 & 3/3 & Pass \\
+    M-04 & GET & \nolinkurl{/api/maps/address} & Reverse address: latitude out of range & 400 & 400 & 6 & 3/3 & Pass \\
+    M-05 & GET & \nolinkurl{/api/rides/estimate} & Ride estimate: Dhanmondi to Gulshan & 200 & 200 & 341 & 4/4 & Pass \\
+    M-06 & POST & \nolinkurl{/api/auth/logout} & Logout & 200 & 200 & 171 & 2/2 & Pass \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Findings}
+\label{subsec:pm-findings}
+
+\begin{enumerate}
+  \item All 21 access-control tests passed. No protected endpoint
+        returned data without a valid token.
+  \item All 20 validation assertions passed. Malformed input is
+        rejected with 400 and a clear error code.
+  \item 73 of 74 assertions in the signed-in rider flow passed.
+        The one failure is a response-format mismatch in \nolinkurl{GET /api/rides/history}.
+        The ride list is returned, but it is not wrapped in the standard format.
+  \item Google refused every Google Maps Platform call. The responses that
+        give a reason say billing is not enabled on the Google Cloud project.
+        The server's fallback kept ride
+        estimates working, but without road-following routes, place search or
+        address lookup.
+  \item The 401 responses from the authentication middleware use a simpler error format
+        than the one the API reference describes.
+\end{enumerate}

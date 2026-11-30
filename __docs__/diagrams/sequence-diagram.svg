@@ -1,0 +1,276 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1670 2408" width="1670" height="2408" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="solid" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#374151"/></marker>
+    <marker id="open" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10" fill="none" stroke="#374151" stroke-width="1.4"/></marker>
+  </defs>
+  <rect width="1670" height="2408" fill="#ffffff"/>
+  <path d="M24,146 L1646,146" stroke="#e5e7eb" stroke-width="1"/>
+  <path d="M24,710 L1646,710" stroke="#e5e7eb" stroke-width="1"/>
+  <path d="M24,1112 L1646,1112" stroke="#e5e7eb" stroke-width="1"/>
+  <path d="M24,1464 L1646,1464" stroke="#e5e7eb" stroke-width="1"/>
+  <path d="M24,1970 L1646,1970" stroke="#e5e7eb" stroke-width="1"/>
+  <path d="M120,92 L120,2374" stroke="#9ca3af" stroke-width="1.1" stroke-dasharray="6 5"/>
+  <path d="M380,92 L380,2374" stroke="#9ca3af" stroke-width="1.1" stroke-dasharray="6 5"/>
+  <path d="M630,92 L630,2374" stroke="#9ca3af" stroke-width="1.1" stroke-dasharray="6 5"/>
+  <path d="M880,92 L880,2374" stroke="#9ca3af" stroke-width="1.1" stroke-dasharray="6 5"/>
+  <path d="M1110,92 L1110,2374" stroke="#9ca3af" stroke-width="1.1" stroke-dasharray="6 5"/>
+  <path d="M1330,92 L1330,2374" stroke="#9ca3af" stroke-width="1.1" stroke-dasharray="6 5"/>
+  <path d="M1550,92 L1550,2374" stroke="#9ca3af" stroke-width="1.1" stroke-dasharray="6 5"/>
+  <rect x="172.4" y="193.4" width="154.2" height="16.8" fill="#ffffff"/>
+  <rect x="154.6" y="209.0" width="189.8" height="13.3" fill="#ffffff"/>
+  <rect x="552.4" y="233.4" width="154.2" height="16.8" fill="#ffffff"/>
+  <rect x="619.3" y="269.4" width="272.5" height="16.8" fill="#ffffff"/>
+  <rect x="622.0" y="285.0" width="267.0" height="13.3" fill="#ffffff"/>
+  <rect x="663.5" y="309.4" width="182.0" height="16.8" fill="#ffffff"/>
+  <rect x="940.0" y="379.4" width="189.0" height="16.8" fill="#ffffff"/>
+  <rect x="940.0" y="396.0" width="156.8" height="13.3" fill="#ffffff"/>
+  <rect x="903.5" y="413.4" width="182.0" height="16.8" fill="#ffffff"/>
+  <rect x="888.6" y="429.0" width="211.9" height="13.3" fill="#ffffff"/>
+  <rect x="901.0" y="453.4" width="189.0" height="16.8" fill="#ffffff"/>
+  <rect x="940.0" y="523.4" width="119.4" height="16.8" fill="#ffffff"/>
+  <rect x="940.0" y="540.0" width="233.9" height="13.3" fill="#ffffff"/>
+  <rect x="1006.5" y="557.4" width="195.9" height="16.8" fill="#ffffff"/>
+  <rect x="1023.4" y="573.0" width="162.3" height="13.3" fill="#ffffff"/>
+  <rect x="1056.3" y="597.4" width="98.5" height="16.8" fill="#ffffff"/>
+  <rect x="525.6" y="635.4" width="209.8" height="16.8" fill="#ffffff"/>
+  <rect x="201.3" y="673.4" width="98.5" height="16.8" fill="#ffffff"/>
+  <rect x="148.1" y="795.4" width="202.9" height="16.8" fill="#ffffff"/>
+  <rect x="566.3" y="831.4" width="126.3" height="16.8" fill="#ffffff"/>
+  <rect x="520.8" y="847.0" width="217.4" height="13.3" fill="#ffffff"/>
+  <rect x="591.7" y="871.4" width="77.6" height="16.8" fill="#ffffff"/>
+  <rect x="340.4" y="907.4" width="328.2" height="16.8" fill="#ffffff"/>
+  <rect x="338.0" y="923.0" width="333.1" height="13.3" fill="#ffffff"/>
+  <rect x="414.5" y="947.4" width="182.0" height="16.8" fill="#ffffff"/>
+  <rect x="168.9" y="1013.4" width="161.1" height="16.8" fill="#ffffff"/>
+  <rect x="162.9" y="1029.0" width="173.3" height="13.3" fill="#ffffff"/>
+  <rect x="145.6" y="1075.4" width="209.8" height="16.8" fill="#ffffff"/>
+  <rect x="871.0" y="1159.4" width="189.0" height="16.8" fill="#ffffff"/>
+  <rect x="865.1" y="1175.0" width="200.8" height="13.3" fill="#ffffff"/>
+  <rect x="853.6" y="1199.4" width="223.8" height="16.8" fill="#ffffff"/>
+  <rect x="838.7" y="1237.4" width="251.6" height="16.8" fill="#ffffff"/>
+  <rect x="832.7" y="1275.4" width="265.5" height="16.8" fill="#ffffff"/>
+  <rect x="389.1" y="1311.4" width="230.7" height="16.8" fill="#ffffff"/>
+  <rect x="406.8" y="1327.0" width="195.3" height="13.3" fill="#ffffff"/>
+  <rect x="393.6" y="1351.4" width="223.8" height="16.8" fill="#ffffff"/>
+  <rect x="873.5" y="1389.4" width="182.0" height="16.8" fill="#ffffff"/>
+  <rect x="156.0" y="1427.4" width="189.0" height="16.8" fill="#ffffff"/>
+  <rect x="864.1" y="1511.4" width="202.9" height="16.8" fill="#ffffff"/>
+  <rect x="881.6" y="1527.0" width="167.8" height="13.3" fill="#ffffff"/>
+  <rect x="878.0" y="1585.4" width="175.0" height="16.8" fill="#ffffff"/>
+  <rect x="854.1" y="1601.0" width="222.9" height="13.3" fill="#ffffff"/>
+  <rect x="403.1" y="1623.4" width="202.9" height="16.8" fill="#ffffff"/>
+  <rect x="423.4" y="1639.0" width="162.3" height="13.3" fill="#ffffff"/>
+  <rect x="253.2" y="1661.4" width="244.6" height="16.8" fill="#ffffff"/>
+  <rect x="297.1" y="1677.0" width="156.8" height="13.3" fill="#ffffff"/>
+  <rect x="867.5" y="1723.4" width="195.9" height="16.8" fill="#ffffff"/>
+  <rect x="801.4" y="1797.4" width="328.2" height="16.8" fill="#ffffff"/>
+  <rect x="392.6" y="1833.4" width="223.8" height="16.8" fill="#ffffff"/>
+  <rect x="384.8" y="1849.0" width="239.4" height="13.3" fill="#ffffff"/>
+  <rect x="145.6" y="1873.4" width="209.8" height="16.8" fill="#ffffff"/>
+  <rect x="857.1" y="1933.4" width="216.8" height="16.8" fill="#ffffff"/>
+  <rect x="531.5" y="2017.4" width="195.9" height="16.8" fill="#ffffff"/>
+  <rect x="526.3" y="2033.0" width="206.4" height="13.3" fill="#ffffff"/>
+  <rect x="875.7" y="2057.4" width="237.7" height="16.8" fill="#ffffff"/>
+  <rect x="932.3" y="2095.4" width="126.3" height="16.8" fill="#ffffff"/>
+  <rect x="574.3" y="2133.4" width="112.4" height="16.8" fill="#ffffff"/>
+  <rect x="155.0" y="2169.4" width="189.0" height="16.8" fill="#ffffff"/>
+  <rect x="105.0" y="2185.0" width="289.0" height="13.3" fill="#ffffff"/>
+  <rect x="385.7" y="2207.4" width="237.7" height="16.8" fill="#ffffff"/>
+  <rect x="362.8" y="2223.0" width="283.5" height="13.3" fill="#ffffff"/>
+  <rect x="414.5" y="2247.4" width="182.0" height="16.8" fill="#ffffff"/>
+  <rect x="208.2" y="2285.4" width="84.6" height="16.8" fill="#ffffff"/>
+  <rect x="186.3" y="2321.4" width="126.3" height="16.8" fill="#ffffff"/>
+  <rect x="118.8" y="2337.0" width="261.5" height="13.3" fill="#ffffff"/>
+  <rect x="126.0" y="759.9" width="161.4" height="16.1" fill="#ffffff"/>
+  <rect x="52.0" y="984.9" width="148.1" height="16.1" fill="#ffffff"/>
+  <rect x="126.0" y="1551.9" width="248.1" height="16.1" fill="#ffffff"/>
+  <rect x="126.0" y="1761.9" width="208.1" height="16.1" fill="#ffffff"/>
+  <rect x="114" y="210" width="12" height="28" fill="#eff6ff" stroke="#2563eb" stroke-width="1"/>
+  <rect x="114" y="688" width="12" height="28" fill="#eff6ff" stroke="#2563eb" stroke-width="1"/>
+  <rect x="114" y="810" width="12" height="28" fill="#eff6ff" stroke="#2563eb" stroke-width="1"/>
+  <rect x="114" y="1030" width="12" height="88" fill="#eff6ff" stroke="#2563eb" stroke-width="1"/>
+  <rect x="114" y="1442" width="12" height="28" fill="#eff6ff" stroke="#2563eb" stroke-width="1"/>
+  <rect x="114" y="1678" width="12" height="28" fill="#eff6ff" stroke="#2563eb" stroke-width="1"/>
+  <rect x="114" y="1888" width="12" height="28" fill="#eff6ff" stroke="#2563eb" stroke-width="1"/>
+  <rect x="114" y="2186" width="12" height="28" fill="#eff6ff" stroke="#2563eb" stroke-width="1"/>
+  <rect x="114" y="2300" width="12" height="66" fill="#eff6ff" stroke="#2563eb" stroke-width="1"/>
+  <rect x="374" y="210" width="12" height="66" fill="#eff6ff" stroke="#2563eb" stroke-width="1"/>
+  <rect x="374" y="650" width="12" height="66" fill="#eff6ff" stroke="#2563eb" stroke-width="1"/>
+  <rect x="374" y="810" width="12" height="858" fill="#eff6ff" stroke="#2563eb" stroke-width="1"/>
+  <rect x="374" y="1738" width="12" height="324" fill="#eff6ff" stroke="#2563eb" stroke-width="1"/>
+  <rect x="374" y="2148" width="12" height="218" fill="#eff6ff" stroke="#2563eb" stroke-width="1"/>
+  <rect x="624" y="286" width="12" height="66" fill="#eff6ff" stroke="#2563eb" stroke-width="1"/>
+  <rect x="624" y="924" width="12" height="66" fill="#eff6ff" stroke="#2563eb" stroke-width="1"/>
+  <rect x="624" y="1328" width="12" height="66" fill="#eff6ff" stroke="#2563eb" stroke-width="1"/>
+  <rect x="624" y="1640" width="12" height="66" fill="#eff6ff" stroke="#2563eb" stroke-width="1"/>
+  <rect x="624" y="1850" width="12" height="28" fill="#eff6ff" stroke="#2563eb" stroke-width="1"/>
+  <rect x="624" y="2224" width="12" height="66" fill="#eff6ff" stroke="#2563eb" stroke-width="1"/>
+  <rect x="874" y="248" width="12" height="430" fill="#eff6ff" stroke="#2563eb" stroke-width="1"/>
+  <rect x="874" y="848" width="12" height="66" fill="#eff6ff" stroke="#2563eb" stroke-width="1"/>
+  <rect x="874" y="2034" width="12" height="142" fill="#eff6ff" stroke="#2563eb" stroke-width="1"/>
+  <rect x="1104" y="430" width="12" height="66" fill="#eff6ff" stroke="#2563eb" stroke-width="1"/>
+  <rect x="1104" y="2072" width="12" height="66" fill="#eff6ff" stroke="#2563eb" stroke-width="1"/>
+  <rect x="1324" y="574" width="12" height="66" fill="#eff6ff" stroke="#2563eb" stroke-width="1"/>
+  <rect x="1544" y="1176" width="12" height="142" fill="#eff6ff" stroke="#2563eb" stroke-width="1"/>
+  <rect x="1544" y="1404" width="12" height="28" fill="#eff6ff" stroke="#2563eb" stroke-width="1"/>
+  <rect x="1544" y="1528" width="12" height="102" fill="#eff6ff" stroke="#2563eb" stroke-width="1"/>
+  <rect x="1544" y="1738" width="12" height="102" fill="#eff6ff" stroke="#2563eb" stroke-width="1"/>
+  <rect x="1544" y="1948" width="12" height="28" fill="#eff6ff" stroke="#2563eb" stroke-width="1"/>
+  <rect x="44" y="756" width="912" height="292" fill="none" stroke="#6b7280" stroke-width="1.2"/>
+  <path d="M44,756 h64 l12,22 h-76 z" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.2"/>
+  <text x="56" y="772" font-size="12" font-weight="700" fill="#111827">alt</text>
+  <text x="130" y="772" font-size="11.5" fill="#4b5563">[ matching pool found ]</text>
+  <path d="M44,980 L956,980" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="7 5"/>
+  <text x="56" y="997" font-size="11.5" fill="#4b5563">[ none within range ]</text>
+  <rect x="44" y="1548" width="1582" height="148" fill="none" stroke="#6b7280" stroke-width="1.2"/>
+  <path d="M44,1548 h64 l12,22 h-76 z" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.2"/>
+  <text x="56" y="1564" font-size="12" font-weight="700" fill="#111827">loop</text>
+  <text x="130" y="1564" font-size="11.5" fill="#4b5563">[ every ≤ 10 s, for the whole trip ]</text>
+  <rect x="44" y="1758" width="1582" height="148" fill="none" stroke="#6b7280" stroke-width="1.2"/>
+  <path d="M44,1758 h64 l12,22 h-76 z" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.2"/>
+  <text x="56" y="1774" font-size="12" font-weight="700" fill="#111827">loop</text>
+  <text x="130" y="1774" font-size="11.5" fill="#4b5563">[ each stop, in stored order ]</text>
+  <path d="M126,224 L373,224" stroke="#374151" stroke-width="1.3" marker-end="url(#solid)"/>
+  <text x="249.5" y="206" font-size="12" fill="#111827" text-anchor="middle">GET /api/pools/search</text>
+  <text x="249.5" y="219" font-size="9.5" fill="#6b7280" text-anchor="middle">{ pickup, dropoff, vehicle_type }</text>
+  <path d="M386,262 L873,262" stroke="#374151" stroke-width="1.3" marker-end="url(#solid)"/>
+  <text x="629.5" y="246" font-size="12" fill="#111827" text-anchor="middle">matchPool(rider trip)</text>
+  <path d="M874,300 L637,300" stroke="#374151" stroke-width="1.3" marker-end="url(#solid)"/>
+  <text x="755.5" y="282" font-size="12" fill="#111827" text-anchor="middle">SELECT live pools of this vehicle type</text>
+  <text x="755.5" y="295" font-size="9.5" fill="#6b7280" text-anchor="middle">seats · liveness · FEMALE_ONLY · not already in</text>
+  <path d="M636,338 L873,338" stroke="#374151" stroke-width="1.3" stroke-dasharray="7 5" marker-end="url(#open)"/>
+  <text x="754.5" y="322" font-size="12" fill="#111827" text-anchor="middle">candidate pools + members</text>
+  <path d="M886,382 L934,382 L934,408 L888,408" fill="none" stroke="#374151" stroke-width="1.3" marker-end="url(#solid)"/>
+  <text x="944" y="392" font-size="12" fill="#111827">H3 shortlist on trip lines</text>
+  <text x="944" y="406" font-size="9.5" fill="#6b7280">res 7 cells · closest first</text>
+  <path d="M886,444 L1103,444" stroke="#374151" stroke-width="1.3" marker-end="url(#solid)"/>
+  <text x="994.5" y="426" font-size="12" fill="#111827" text-anchor="middle">OSRM /table per candidate</text>
+  <text x="994.5" y="439" font-size="9.5" fill="#6b7280" text-anchor="middle">≤ 8 points · directed · approach=curb</text>
+  <path d="M1104,482 L887,482" stroke="#374151" stroke-width="1.3" stroke-dasharray="7 5" marker-end="url(#open)"/>
+  <text x="995.5" y="466" font-size="12" fill="#111827" text-anchor="middle">road time &amp; distance table</text>
+  <path d="M886,526 L934,526 L934,552 L888,552" fill="none" stroke="#374151" stroke-width="1.3" marker-end="url(#solid)"/>
+  <text x="944" y="536" font-size="12" fill="#111827">stopOrder engine</text>
+  <text x="944" y="550" font-size="9.5" fill="#6b7280">every order · delay &amp; added-driving rules</text>
+  <path d="M886,588 L1323,588" stroke="#374151" stroke-width="1.3" marker-end="url(#solid)"/>
+  <text x="1104.5" y="570" font-size="12" fill="#111827" text-anchor="middle">computeRoutes TRAFFIC_AWARE</text>
+  <text x="1104.5" y="583" font-size="9.5" fill="#6b7280" text-anchor="middle">finalists only · 5 s timeout</text>
+  <path d="M1324,626 L887,626" stroke="#374151" stroke-width="1.3" stroke-dasharray="7 5" marker-end="url(#open)"/>
+  <text x="1105.5" y="610" font-size="12" fill="#111827" text-anchor="middle">leg durations</text>
+  <path d="M874,664 L387,664" stroke="#374151" stroke-width="1.3" stroke-dasharray="7 5" marker-end="url(#open)"/>
+  <text x="630.5" y="648" font-size="12" fill="#111827" text-anchor="middle">ranked PoolMatchSummary cards</text>
+  <path d="M374,702 L127,702" stroke="#374151" stroke-width="1.3" stroke-dasharray="7 5" marker-end="url(#open)"/>
+  <text x="250.5" y="686" font-size="12" fill="#111827" text-anchor="middle">200 [ pools ]</text>
+  <path d="M126,824 L373,824" stroke="#374151" stroke-width="1.3" marker-end="url(#solid)"/>
+  <text x="249.5" y="808" font-size="12" fill="#111827" text-anchor="middle">POST /api/pools/:poolId/join</text>
+  <path d="M386,862 L873,862" stroke="#374151" stroke-width="1.3" marker-end="url(#solid)"/>
+  <text x="629.5" y="844" font-size="12" fill="#111827" text-anchor="middle">matchPool() again</text>
+  <text x="629.5" y="857" font-size="9.5" fill="#6b7280" text-anchor="middle">on the ride row · Google result reused</text>
+  <path d="M874,900 L387,900" stroke="#374151" stroke-width="1.3" stroke-dasharray="7 5" marker-end="url(#open)"/>
+  <text x="630.5" y="884" font-size="12" fill="#111827" text-anchor="middle">stop order</text>
+  <path d="M386,938 L623,938" stroke="#374151" stroke-width="1.3" marker-end="url(#solid)"/>
+  <text x="504.5" y="920" font-size="12" fill="#111827" text-anchor="middle">atomic_join_pool(pool, user, ride, stop_order)</text>
+  <text x="504.5" y="933" font-size="9.5" fill="#6b7280" text-anchor="middle">row lock · seats · pickup range · gender · riders unchanged</text>
+  <path d="M624,976 L387,976" stroke="#374151" stroke-width="1.3" stroke-dasharray="7 5" marker-end="url(#open)"/>
+  <text x="505.5" y="960" font-size="12" fill="#111827" text-anchor="middle">joined · stop_order saved</text>
+  <path d="M126,1044 L373,1044" stroke="#374151" stroke-width="1.3" marker-end="url(#solid)"/>
+  <text x="249.5" y="1026" font-size="12" fill="#111827" text-anchor="middle">POST /api/pools/create</text>
+  <text x="249.5" y="1039" font-size="9.5" fill="#6b7280" text-anchor="middle">stores the creator’s two stops</text>
+  <path d="M374,1104 L127,1104" stroke="#374151" stroke-width="1.3" stroke-dasharray="7 5" marker-end="url(#open)"/>
+  <text x="250.5" y="1088" font-size="12" fill="#111827" text-anchor="middle">200 { pool, fare_per_person }</text>
+  <path d="M1544,1190 L387,1190" stroke="#374151" stroke-width="1.3" marker-end="url(#solid)"/>
+  <text x="965.5" y="1172" font-size="12" fill="#111827" text-anchor="middle">POST /api/driver/go-online</text>
+  <text x="965.5" y="1185" font-size="9.5" fill="#6b7280" text-anchor="middle">vehicle, location → driver_sessions</text>
+  <path d="M1544,1228 L387,1228" stroke="#374151" stroke-width="1.3" marker-end="url(#solid)"/>
+  <text x="965.5" y="1212" font-size="12" fill="#111827" text-anchor="middle">GET /api/driver/available-pools</text>
+  <path d="M386,1266 L1543,1266" stroke="#374151" stroke-width="1.3" stroke-dasharray="7 5" marker-end="url(#open)"/>
+  <text x="964.5" y="1250" font-size="12" fill="#111827" text-anchor="middle">200 [ offers near driver_h3 res 8 ]</text>
+  <path d="M1544,1304 L387,1304" stroke="#374151" stroke-width="1.3" marker-end="url(#solid)"/>
+  <text x="965.5" y="1288" font-size="12" fill="#111827" text-anchor="middle">POST /api/driver/pools/:poolId/accept</text>
+  <path d="M386,1342 L623,1342" stroke="#374151" stroke-width="1.3" marker-end="url(#solid)"/>
+  <text x="504.5" y="1324" font-size="12" fill="#111827" text-anchor="middle">atomic_accept_pool(pool, driver)</text>
+  <text x="504.5" y="1337" font-size="9.5" fill="#6b7280" text-anchor="middle">SKIP LOCKED — no double assignment</text>
+  <path d="M624,1380 L387,1380" stroke="#374151" stroke-width="1.3" stroke-dasharray="7 5" marker-end="url(#open)"/>
+  <text x="505.5" y="1364" font-size="12" fill="#111827" text-anchor="middle">assigned · pickup window opened</text>
+  <path d="M386,1418 L1543,1418" stroke="#374151" stroke-width="1.3" stroke-dasharray="7 5" marker-end="url(#open)"/>
+  <text x="964.5" y="1402" font-size="12" fill="#111827" text-anchor="middle">200 { passengers, stops }</text>
+  <path d="M374,1456 L127,1456" stroke="#374151" stroke-width="1.3" marker-end="url(#open)"/>
+  <text x="250.5" y="1440" font-size="12" fill="#111827" text-anchor="middle">push: driver, vehicle, ETA</text>
+  <path d="M1544,1542 L387,1542" stroke="#374151" stroke-width="1.3" marker-end="url(#solid)"/>
+  <text x="965.5" y="1524" font-size="12" fill="#111827" text-anchor="middle">GET /api/pools/:poolId/route</text>
+  <text x="965.5" y="1537" font-size="9.5" fill="#6b7280" text-anchor="middle">stored stop order · next stop</text>
+  <path d="M1544,1616 L387,1616" stroke="#374151" stroke-width="1.3" marker-end="url(#solid)"/>
+  <text x="965.5" y="1598" font-size="12" fill="#111827" text-anchor="middle">PUT /api/driver/location</text>
+  <text x="965.5" y="1611" font-size="9.5" fill="#6b7280" text-anchor="middle">a foreground-service task keeps sending</text>
+  <path d="M386,1654 L623,1654" stroke="#374151" stroke-width="1.3" marker-end="url(#solid)"/>
+  <text x="504.5" y="1636" font-size="12" fill="#111827" text-anchor="middle">update_vehicle_location(...)</text>
+  <text x="504.5" y="1649" font-size="9.5" fill="#6b7280" text-anchor="middle">one write · H3 res 8 / res 9</text>
+  <path d="M624,1692 L127,1692" stroke="#374151" stroke-width="1.3" marker-end="url(#open)"/>
+  <text x="375.5" y="1674" font-size="12" fill="#111827" text-anchor="middle">Realtime: vehicle_locations UPDATE</text>
+  <text x="375.5" y="1687" font-size="9.5" fill="#6b7280" text-anchor="middle">DriverMarker glides the car</text>
+  <path d="M1544,1752 L387,1752" stroke="#374151" stroke-width="1.3" marker-end="url(#solid)"/>
+  <text x="965.5" y="1736" font-size="12" fill="#111827" text-anchor="middle">POST /api/driver/ride/start</text>
+  <path d="M1544,1826 L387,1826" stroke="#374151" stroke-width="1.3" marker-end="url(#solid)"/>
+  <text x="965.5" y="1810" font-size="12" fill="#111827" text-anchor="middle">POST /api/driver/pickup | dropoff/:passengerId</text>
+  <path d="M386,1864 L623,1864" stroke="#374151" stroke-width="1.3" marker-end="url(#solid)"/>
+  <text x="504.5" y="1846" font-size="12" fill="#111827" text-anchor="middle">mark_pool_stop_done(pool, stop)</text>
+  <text x="504.5" y="1859" font-size="9.5" fill="#6b7280" text-anchor="middle">pickup before its drop-off · once per stop</text>
+  <path d="M374,1902 L127,1902" stroke="#374151" stroke-width="1.3" marker-end="url(#open)"/>
+  <text x="250.5" y="1886" font-size="12" fill="#111827" text-anchor="middle">push: picked up · trip status</text>
+  <path d="M1544,1962 L387,1962" stroke="#374151" stroke-width="1.3" marker-end="url(#solid)"/>
+  <text x="965.5" y="1946" font-size="12" fill="#111827" text-anchor="middle">POST /api/driver/ride/complete</text>
+  <path d="M386,2048 L873,2048" stroke="#374151" stroke-width="1.3" marker-end="url(#solid)"/>
+  <text x="629.5" y="2030" font-size="12" fill="#111827" text-anchor="middle">routeTotals() · splitFare()</text>
+  <text x="629.5" y="2043" font-size="9.5" fill="#6b7280" text-anchor="middle">fare on road totals along stop_order</text>
+  <path d="M886,2086 L1103,2086" stroke="#374151" stroke-width="1.3" marker-end="url(#solid)"/>
+  <text x="994.5" y="2070" font-size="12" fill="#111827" text-anchor="middle">OSRM /table along the saved order</text>
+  <path d="M1104,2124 L887,2124" stroke="#374151" stroke-width="1.3" stroke-dasharray="7 5" marker-end="url(#open)"/>
+  <text x="995.5" y="2108" font-size="12" fill="#111827" text-anchor="middle">road km &amp; minutes</text>
+  <path d="M874,2162 L387,2162" stroke="#374151" stroke-width="1.3" stroke-dasharray="7 5" marker-end="url(#open)"/>
+  <text x="630.5" y="2146" font-size="12" fill="#111827" text-anchor="middle">per-rider share</text>
+  <path d="M126,2200 L373,2200" stroke="#374151" stroke-width="1.3" marker-end="url(#solid)"/>
+  <text x="249.5" y="2182" font-size="12" fill="#111827" text-anchor="middle">POST /api/payments/process</text>
+  <text x="249.5" y="2195" font-size="9.5" fill="#6b7280" text-anchor="middle">authenticateStrict · WALLET | CASH | MOBILE_BANKING</text>
+  <path d="M386,2238 L623,2238" stroke="#374151" stroke-width="1.3" marker-end="url(#solid)"/>
+  <text x="504.5" y="2220" font-size="12" fill="#111827" text-anchor="middle">atomic_wallet_debit(rider, share)</text>
+  <text x="504.5" y="2233" font-size="9.5" fill="#6b7280" text-anchor="middle">refuses a negative balance, writes the transaction</text>
+  <path d="M624,2276 L387,2276" stroke="#374151" stroke-width="1.3" stroke-dasharray="7 5" marker-end="url(#open)"/>
+  <text x="505.5" y="2260" font-size="12" fill="#111827" text-anchor="middle">transaction · new balance</text>
+  <path d="M374,2314 L127,2314" stroke="#374151" stroke-width="1.3" stroke-dasharray="7 5" marker-end="url(#open)"/>
+  <text x="250.5" y="2298" font-size="12" fill="#111827" text-anchor="middle">200 receipt</text>
+  <path d="M126,2352 L373,2352" stroke="#374151" stroke-width="1.3" marker-end="url(#solid)"/>
+  <text x="249.5" y="2334" font-size="12" fill="#111827" text-anchor="middle">POST /api/ratings</text>
+  <text x="249.5" y="2347" font-size="9.5" fill="#6b7280" text-anchor="middle">the driver rates the riders with the same call</text>
+  <rect x="30" y="134" width="170" height="24" rx="4" fill="#ffffff" stroke="#dbeafe"/>
+  <text x="41" y="151" font-size="13" font-weight="700" fill="#2563eb">1 · Search and match</text>
+  <rect x="30" y="698" width="133" height="24" rx="4" fill="#ffffff" stroke="#dbeafe"/>
+  <text x="41" y="715" font-size="13" font-weight="700" fill="#2563eb">2 · Join a pool</text>
+  <rect x="30" y="1100" width="199.60000000000002" height="24" rx="4" fill="#ffffff" stroke="#dbeafe"/>
+  <text x="41" y="1117" font-size="13" font-weight="700" fill="#2563eb">3 · Dispatch to a driver</text>
+  <rect x="30" y="1452" width="140.4" height="24" rx="4" fill="#ffffff" stroke="#dbeafe"/>
+  <text x="41" y="1469" font-size="13" font-weight="700" fill="#2563eb">4 · Run the trip</text>
+  <rect x="30" y="1958" width="162.6" height="24" rx="4" fill="#ffffff" stroke="#dbeafe"/>
+  <text x="41" y="1975" font-size="13" font-weight="700" fill="#2563eb">5 · Settle and rate</text>
+  <rect x="25" y="40" width="190" height="52" rx="5" fill="#f9fafb" stroke="#374151" stroke-width="1.5"/>
+  <text x="120" y="62" font-size="13.5" font-weight="700" fill="#111827" text-anchor="middle">Rider</text>
+  <text x="120" y="79" font-size="10.5" fill="#6b7280" text-anchor="middle">CarPoolApp</text>
+  <rect x="285" y="40" width="190" height="52" rx="5" fill="#f9fafb" stroke="#374151" stroke-width="1.5"/>
+  <text x="380" y="62" font-size="13.5" font-weight="700" fill="#111827" text-anchor="middle">RidePool API</text>
+  <text x="380" y="79" font-size="10.5" fill="#6b7280" text-anchor="middle">Express</text>
+  <rect x="535" y="40" width="190" height="52" rx="5" fill="#f9fafb" stroke="#374151" stroke-width="1.5"/>
+  <text x="630" y="62" font-size="13.5" font-weight="700" fill="#111827" text-anchor="middle">Supabase</text>
+  <text x="630" y="79" font-size="10.5" fill="#6b7280" text-anchor="middle">PostgreSQL + Realtime</text>
+  <rect x="785" y="40" width="190" height="52" rx="5" fill="#f9fafb" stroke="#374151" stroke-width="1.5"/>
+  <text x="880" y="62" font-size="13.5" font-weight="700" fill="#111827" text-anchor="middle">Matching &amp; Fare</text>
+  <text x="880" y="79" font-size="10.5" fill="#6b7280" text-anchor="middle">stopOrder engine</text>
+  <rect x="1015" y="40" width="190" height="52" rx="5" fill="#f9fafb" stroke="#374151" stroke-width="1.5"/>
+  <text x="1110" y="62" font-size="13.5" font-weight="700" fill="#111827" text-anchor="middle">OSRM</text>
+  <text x="1110" y="79" font-size="10.5" fill="#6b7280" text-anchor="middle">road time /table</text>
+  <rect x="1235" y="40" width="190" height="52" rx="5" fill="#f9fafb" stroke="#374151" stroke-width="1.5"/>
+  <text x="1330" y="62" font-size="13.5" font-weight="700" fill="#111827" text-anchor="middle">Google Maps</text>
+  <text x="1330" y="79" font-size="10.5" fill="#6b7280" text-anchor="middle">Routes (traffic)</text>
+  <rect x="1455" y="40" width="190" height="52" rx="5" fill="#f9fafb" stroke="#374151" stroke-width="1.5"/>
+  <text x="1550" y="62" font-size="13.5" font-weight="700" fill="#111827" text-anchor="middle">Driver</text>
+  <text x="1550" y="79" font-size="10.5" fill="#6b7280" text-anchor="middle">DriverApp</text>
+</svg>

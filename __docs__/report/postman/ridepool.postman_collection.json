@@ -1,0 +1,1883 @@
+{
+  "info": {
+    "name": "RidePool API Test Suite",
+    "description": "Functional tests for the RidePool REST API (__docs__/reference/api.md) and the Google Maps Platform calls the server makes. Set base_url, test_email, test_password and google_api_key in an environment; never store them in the collection.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Health & Monitoring",
+      "item": [
+        {
+          "name": "Liveness",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Response time < 3000 ms', () => pm.expect(pm.response.responseTime).to.be.below(3000));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/health/live"
+          }
+        },
+        {
+          "name": "Readiness",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Response time < 3000 ms', () => pm.expect(pm.response.responseTime).to.be.below(3000));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/health/ready"
+          }
+        },
+        {
+          "name": "Health (root)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Response time < 3000 ms', () => pm.expect(pm.response.responseTime).to.be.below(3000));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/health"
+          }
+        },
+        {
+          "name": "Cache stats",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Response time < 3000 ms', () => pm.expect(pm.response.responseTime).to.be.below(3000));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/health/cache"
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Access Control (no token)",
+      "item": [
+        {
+          "name": "Auth: current user without token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 401', () => pm.response.to.have.status(401));",
+                  "pm.test('Response time < 3000 ms', () => pm.expect(pm.response.responseTime).to.be.below(3000));",
+                  "pm.test('JSON error message returned', () => pm.expect(pm.response.json().error).to.be.a('string'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/auth/me"
+          }
+        },
+        {
+          "name": "Users: profile without token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 401', () => pm.response.to.have.status(401));",
+                  "pm.test('Response time < 3000 ms', () => pm.expect(pm.response.responseTime).to.be.below(3000));",
+                  "pm.test('JSON error message returned', () => pm.expect(pm.response.json().error).to.be.a('string'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/users/profile"
+          }
+        },
+        {
+          "name": "Users: notifications without token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 401', () => pm.response.to.have.status(401));",
+                  "pm.test('Response time < 3000 ms', () => pm.expect(pm.response.responseTime).to.be.below(3000));",
+                  "pm.test('JSON error message returned', () => pm.expect(pm.response.json().error).to.be.a('string'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/users/notifications"
+          }
+        },
+        {
+          "name": "Pools: search without token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 401', () => pm.response.to.have.status(401));",
+                  "pm.test('Response time < 3000 ms', () => pm.expect(pm.response.responseTime).to.be.below(3000));",
+                  "pm.test('JSON error message returned', () => pm.expect(pm.response.json().error).to.be.a('string'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/pools/search?pickup_lat=23.773&pickup_lng=90.4254&dropoff_lat=23.7925&dropoff_lng=90.4078&vehicle_type=CAR"
+          }
+        },
+        {
+          "name": "Advance bookings: list without token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 401', () => pm.response.to.have.status(401));",
+                  "pm.test('Response time < 3000 ms', () => pm.expect(pm.response.responseTime).to.be.below(3000));",
+                  "pm.test('JSON error message returned', () => pm.expect(pm.response.json().error).to.be.a('string'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/advance-bookings"
+          }
+        },
+        {
+          "name": "Rides: estimate without token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 401', () => pm.response.to.have.status(401));",
+                  "pm.test('Response time < 3000 ms', () => pm.expect(pm.response.responseTime).to.be.below(3000));",
+                  "pm.test('JSON error message returned', () => pm.expect(pm.response.json().error).to.be.a('string'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/rides/estimate?pickup_lat=23.773&pickup_lng=90.4254&dropoff_lat=23.7925&dropoff_lng=90.4078&vehicle_type=CAR"
+          }
+        },
+        {
+          "name": "Rides: history without token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 401', () => pm.response.to.have.status(401));",
+                  "pm.test('Response time < 3000 ms', () => pm.expect(pm.response.responseTime).to.be.below(3000));",
+                  "pm.test('JSON error message returned', () => pm.expect(pm.response.json().error).to.be.a('string'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/rides/history"
+          }
+        },
+        {
+          "name": "Driver: status without token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 401', () => pm.response.to.have.status(401));",
+                  "pm.test('Response time < 3000 ms', () => pm.expect(pm.response.responseTime).to.be.below(3000));",
+                  "pm.test('JSON error message returned', () => pm.expect(pm.response.json().error).to.be.a('string'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/driver/status"
+          }
+        },
+        {
+          "name": "Driver: available pools without token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 401', () => pm.response.to.have.status(401));",
+                  "pm.test('Response time < 3000 ms', () => pm.expect(pm.response.responseTime).to.be.below(3000));",
+                  "pm.test('JSON error message returned', () => pm.expect(pm.response.json().error).to.be.a('string'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/driver/available-pools"
+          }
+        },
+        {
+          "name": "Wallet: balance without token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 401', () => pm.response.to.have.status(401));",
+                  "pm.test('Response time < 3000 ms', () => pm.expect(pm.response.responseTime).to.be.below(3000));",
+                  "pm.test('JSON error message returned', () => pm.expect(pm.response.json().error).to.be.a('string'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/wallet/balance"
+          }
+        },
+        {
+          "name": "Payments: history without token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 401', () => pm.response.to.have.status(401));",
+                  "pm.test('Response time < 3000 ms', () => pm.expect(pm.response.responseTime).to.be.below(3000));",
+                  "pm.test('JSON error message returned', () => pm.expect(pm.response.json().error).to.be.a('string'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/payments/history"
+          }
+        },
+        {
+          "name": "Promos: active without token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 401', () => pm.response.to.have.status(401));",
+                  "pm.test('Response time < 3000 ms', () => pm.expect(pm.response.responseTime).to.be.below(3000));",
+                  "pm.test('JSON error message returned', () => pm.expect(pm.response.json().error).to.be.a('string'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/promos/active"
+          }
+        },
+        {
+          "name": "Priyo Sathi: list without token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 401', () => pm.response.to.have.status(401));",
+                  "pm.test('Response time < 3000 ms', () => pm.expect(pm.response.responseTime).to.be.below(3000));",
+                  "pm.test('JSON error message returned', () => pm.expect(pm.response.json().error).to.be.a('string'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/priyo-sathi"
+          }
+        },
+        {
+          "name": "Messages: conversations without token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 401', () => pm.response.to.have.status(401));",
+                  "pm.test('Response time < 3000 ms', () => pm.expect(pm.response.responseTime).to.be.below(3000));",
+                  "pm.test('JSON error message returned', () => pm.expect(pm.response.json().error).to.be.a('string'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/messages/conversations"
+          }
+        },
+        {
+          "name": "Ratings: mine without token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 401', () => pm.response.to.have.status(401));",
+                  "pm.test('Response time < 3000 ms', () => pm.expect(pm.response.responseTime).to.be.below(3000));",
+                  "pm.test('JSON error message returned', () => pm.expect(pm.response.json().error).to.be.a('string'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/ratings/me"
+          }
+        },
+        {
+          "name": "Saved places: list without token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 401', () => pm.response.to.have.status(401));",
+                  "pm.test('Response time < 3000 ms', () => pm.expect(pm.response.responseTime).to.be.below(3000));",
+                  "pm.test('JSON error message returned', () => pm.expect(pm.response.json().error).to.be.a('string'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/saved-places"
+          }
+        },
+        {
+          "name": "Offline: status without token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 401', () => pm.response.to.have.status(401));",
+                  "pm.test('Response time < 3000 ms', () => pm.expect(pm.response.responseTime).to.be.below(3000));",
+                  "pm.test('JSON error message returned', () => pm.expect(pm.response.json().error).to.be.a('string'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/offline/status"
+          }
+        },
+        {
+          "name": "Navigation: deep link without token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 401', () => pm.response.to.have.status(401));",
+                  "pm.test('Response time < 3000 ms', () => pm.expect(pm.response.responseTime).to.be.below(3000));",
+                  "pm.test('JSON error message returned', () => pm.expect(pm.response.json().error).to.be.a('string'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{base_url}}/api/navigation/deep-link"
+          }
+        },
+        {
+          "name": "Analytics: dashboard without token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 401', () => pm.response.to.have.status(401));",
+                  "pm.test('Response time < 3000 ms', () => pm.expect(pm.response.responseTime).to.be.below(3000));",
+                  "pm.test('JSON error message returned', () => pm.expect(pm.response.json().error).to.be.a('string'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/analytics/dashboard"
+          }
+        },
+        {
+          "name": "Profile with invalid token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 401', () => pm.response.to.have.status(401));",
+                  "pm.test('Response time < 3000 ms', () => pm.expect(pm.response.responseTime).to.be.below(3000));",
+                  "pm.test('JSON error message returned', () => pm.expect(pm.response.json().error).to.be.a('string'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer not-a-real-token"
+              }
+            ],
+            "url": "{{base_url}}/api/users/profile"
+          }
+        },
+        {
+          "name": "Wallet with invalid token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 401', () => pm.response.to.have.status(401));",
+                  "pm.test('Response time < 3000 ms', () => pm.expect(pm.response.responseTime).to.be.below(3000));",
+                  "pm.test('JSON error message returned', () => pm.expect(pm.response.json().error).to.be.a('string'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer not-a-real-token"
+              }
+            ],
+            "url": "{{base_url}}/api/wallet/balance"
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Input Validation",
+      "item": [
+        {
+          "name": "Login: malformed email",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 400', () => pm.response.to.have.status(400));",
+                  "pm.test('Response time < 3000 ms', () => pm.expect(pm.response.responseTime).to.be.below(3000));",
+                  "pm.test('Error envelope (success=false, error.code)', () => { const b = pm.response.json(); pm.expect(b.success).to.eql(false); pm.expect(b.error.code).to.be.a('string'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"not-an-email\",\n  \"password\": \"x\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Login: missing password",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 400', () => pm.response.to.have.status(400));",
+                  "pm.test('Response time < 3000 ms', () => pm.expect(pm.response.responseTime).to.be.below(3000));",
+                  "pm.test('Error envelope (success=false, error.code)', () => { const b = pm.response.json(); pm.expect(b.success).to.eql(false); pm.expect(b.error.code).to.be.a('string'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"someone@example.com\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Register: weak password",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 400', () => pm.response.to.have.status(400));",
+                  "pm.test('Response time < 3000 ms', () => pm.expect(pm.response.responseTime).to.be.below(3000));",
+                  "pm.test('Error envelope (success=false, error.code)', () => { const b = pm.response.json(); pm.expect(b.success).to.eql(false); pm.expect(b.error.code).to.be.a('string'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/auth/register",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"weak@example.com\",\n  \"password\": \"abc\",\n  \"first_name\": \"A\",\n  \"last_name\": \"B\",\n  \"gender\": \"MALE\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Register: partial driver fields",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 400', () => pm.response.to.have.status(400));",
+                  "pm.test('Response time < 3000 ms', () => pm.expect(pm.response.responseTime).to.be.below(3000));",
+                  "pm.test('Error envelope (success=false, error.code)', () => { const b = pm.response.json(); pm.expect(b.success).to.eql(false); pm.expect(b.error.code).to.be.a('string'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/auth/register",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"drv@example.com\",\n  \"password\": \"Passw0rdOk\",\n  \"first_name\": \"A\",\n  \"last_name\": \"B\",\n  \"gender\": \"MALE\",\n  \"vehicle_type\": \"CAR\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Reset password: malformed email",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 400', () => pm.response.to.have.status(400));",
+                  "pm.test('Response time < 3000 ms', () => pm.expect(pm.response.responseTime).to.be.below(3000));",
+                  "pm.test('Error envelope (success=false, error.code)', () => { const b = pm.response.json(); pm.expect(b.success).to.eql(false); pm.expect(b.error.code).to.be.a('string'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/auth/reset-password",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"nope\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Refresh: missing token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 400', () => pm.response.to.have.status(400));",
+                  "pm.test('Response time < 3000 ms', () => pm.expect(pm.response.responseTime).to.be.below(3000));",
+                  "pm.test('Error envelope (success=false, error.code)', () => { const b = pm.response.json(); pm.expect(b.success).to.eql(false); pm.expect(b.error.code).to.be.a('string'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/auth/refresh",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Unknown route",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 404', () => pm.response.to.have.status(404));",
+                  "pm.test('Response time < 3000 ms', () => pm.expect(pm.response.responseTime).to.be.below(3000));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/does-not-exist"
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Authenticated Rider Flow",
+      "item": [
+        {
+          "name": "Login (test rider)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "const s = (b.data && (b.data.session || b.data)) || {};",
+                  "pm.test('Access token returned', () => pm.expect(s.access_token).to.be.a('string'));",
+                  "if (s.access_token) pm.environment.set('access_token', s.access_token);",
+                  "if (s.refresh_token) pm.environment.set('refresh_token', s.refresh_token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{test_email}}\",\n  \"password\": \"{{test_password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Current user",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Response time < 3000 ms', () => pm.expect(pm.response.responseTime).to.be.below(3000));",
+                  "pm.test('Success envelope (success=true, data)', () => { const b = pm.response.json(); pm.expect(b.success).to.eql(true); pm.expect(b).to.have.property('data'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/auth/me"
+          }
+        },
+        {
+          "name": "Get profile",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Response time < 3000 ms', () => pm.expect(pm.response.responseTime).to.be.below(3000));",
+                  "pm.test('Success envelope (success=true, data)', () => { const b = pm.response.json(); pm.expect(b.success).to.eql(true); pm.expect(b).to.have.property('data'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/users/profile"
+          }
+        },
+        {
+          "name": "Notifications",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Response time < 3000 ms', () => pm.expect(pm.response.responseTime).to.be.below(3000));",
+                  "pm.test('Success envelope (success=true, data)', () => { const b = pm.response.json(); pm.expect(b.success).to.eql(true); pm.expect(b).to.have.property('data'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/users/notifications"
+          }
+        },
+        {
+          "name": "Notification preferences",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Response time < 3000 ms', () => pm.expect(pm.response.responseTime).to.be.below(3000));",
+                  "pm.test('Success envelope (success=true, data)', () => { const b = pm.response.json(); pm.expect(b.success).to.eql(true); pm.expect(b).to.have.property('data'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/users/notifications/preferences"
+          }
+        },
+        {
+          "name": "Ride estimate (Gulshan trip)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Response time < 3000 ms', () => pm.expect(pm.response.responseTime).to.be.below(3000));",
+                  "pm.test('Success envelope (success=true, data)', () => { const b = pm.response.json(); pm.expect(b.success).to.eql(true); pm.expect(b).to.have.property('data'); });",
+                  "pm.test('Route data present', () => { const d = pm.response.json().data; pm.expect(d).to.be.an('object'); });",
+                  "const d = pm.response.json().data || {}; const src = d.source || (d.route && d.route.source) || (d.estimate && d.estimate.source) || 'n/a'; console.log('route source:', src);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/rides/estimate?pickup_lat=23.773&pickup_lng=90.4254&dropoff_lat=23.7925&dropoff_lng=90.4078&vehicle_type=CAR"
+          }
+        },
+        {
+          "name": "Search pools (H3 matching)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Response time < 3000 ms', () => pm.expect(pm.response.responseTime).to.be.below(3000));",
+                  "pm.test('Success envelope (success=true, data)', () => { const b = pm.response.json(); pm.expect(b.success).to.eql(true); pm.expect(b).to.have.property('data'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/pools/search?pickup_lat=23.773&pickup_lng=90.4254&dropoff_lat=23.7925&dropoff_lng=90.4078&vehicle_type=CAR"
+          }
+        },
+        {
+          "name": "Search pools: bad vehicle type",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 400', () => pm.response.to.have.status(400));",
+                  "pm.test('Response time < 3000 ms', () => pm.expect(pm.response.responseTime).to.be.below(3000));",
+                  "pm.test('Error envelope (success=false, error.code)', () => { const b = pm.response.json(); pm.expect(b.success).to.eql(false); pm.expect(b.error.code).to.be.a('string'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/pools/search?pickup_lat=23.773&pickup_lng=90.4254&dropoff_lat=23.7925&dropoff_lng=90.4078&vehicle_type=BUS"
+          }
+        },
+        {
+          "name": "Ride history",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Response time < 3000 ms', () => pm.expect(pm.response.responseTime).to.be.below(3000));",
+                  "pm.test('Success envelope (success=true, data)', () => { const b = pm.response.json(); pm.expect(b.success).to.eql(true); pm.expect(b).to.have.property('data'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/rides/history"
+          }
+        },
+        {
+          "name": "Advance bookings",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Response time < 3000 ms', () => pm.expect(pm.response.responseTime).to.be.below(3000));",
+                  "pm.test('Success envelope (success=true, data)', () => { const b = pm.response.json(); pm.expect(b.success).to.eql(true); pm.expect(b).to.have.property('data'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/advance-bookings"
+          }
+        },
+        {
+          "name": "Wallet balance",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Response time < 3000 ms', () => pm.expect(pm.response.responseTime).to.be.below(3000));",
+                  "pm.test('Success envelope (success=true, data)', () => { const b = pm.response.json(); pm.expect(b.success).to.eql(true); pm.expect(b).to.have.property('data'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/wallet/balance"
+          }
+        },
+        {
+          "name": "Wallet transactions",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Response time < 3000 ms', () => pm.expect(pm.response.responseTime).to.be.below(3000));",
+                  "pm.test('Success envelope (success=true, data)', () => { const b = pm.response.json(); pm.expect(b.success).to.eql(true); pm.expect(b).to.have.property('data'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/wallet/transactions"
+          }
+        },
+        {
+          "name": "Wallet: withdraw negative amount",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 400', () => pm.response.to.have.status(400));",
+                  "pm.test('Response time < 3000 ms', () => pm.expect(pm.response.responseTime).to.be.below(3000));",
+                  "pm.test('Error envelope (success=false, error.code)', () => { const b = pm.response.json(); pm.expect(b.success).to.eql(false); pm.expect(b.error.code).to.be.a('string'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/wallet/withdraw",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amount\": -50\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Payment history",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Response time < 3000 ms', () => pm.expect(pm.response.responseTime).to.be.below(3000));",
+                  "pm.test('Success envelope (success=true, data)', () => { const b = pm.response.json(); pm.expect(b.success).to.eql(true); pm.expect(b).to.have.property('data'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/payments/history"
+          }
+        },
+        {
+          "name": "Active promos",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Response time < 3000 ms', () => pm.expect(pm.response.responseTime).to.be.below(3000));",
+                  "pm.test('Success envelope (success=true, data)', () => { const b = pm.response.json(); pm.expect(b.success).to.eql(true); pm.expect(b).to.have.property('data'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/promos/active"
+          }
+        },
+        {
+          "name": "Priyo Sathi companions",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Response time < 3000 ms', () => pm.expect(pm.response.responseTime).to.be.below(3000));",
+                  "pm.test('Success envelope (success=true, data)', () => { const b = pm.response.json(); pm.expect(b.success).to.eql(true); pm.expect(b).to.have.property('data'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/priyo-sathi"
+          }
+        },
+        {
+          "name": "Conversations",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Response time < 3000 ms', () => pm.expect(pm.response.responseTime).to.be.below(3000));",
+                  "pm.test('Success envelope (success=true, data)', () => { const b = pm.response.json(); pm.expect(b.success).to.eql(true); pm.expect(b).to.have.property('data'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/messages/conversations"
+          }
+        },
+        {
+          "name": "Unread messages",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Response time < 3000 ms', () => pm.expect(pm.response.responseTime).to.be.below(3000));",
+                  "pm.test('Success envelope (success=true, data)', () => { const b = pm.response.json(); pm.expect(b.success).to.eql(true); pm.expect(b).to.have.property('data'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/messages/unread-count"
+          }
+        },
+        {
+          "name": "My ratings",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Response time < 3000 ms', () => pm.expect(pm.response.responseTime).to.be.below(3000));",
+                  "pm.test('Success envelope (success=true, data)', () => { const b = pm.response.json(); pm.expect(b.success).to.eql(true); pm.expect(b).to.have.property('data'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/ratings/me"
+          }
+        },
+        {
+          "name": "Saved places",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Response time < 3000 ms', () => pm.expect(pm.response.responseTime).to.be.below(3000));",
+                  "pm.test('Success envelope (success=true, data)', () => { const b = pm.response.json(); pm.expect(b.success).to.eql(true); pm.expect(b).to.have.property('data'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/saved-places"
+          }
+        },
+        {
+          "name": "Offline sync status",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Response time < 3000 ms', () => pm.expect(pm.response.responseTime).to.be.below(3000));",
+                  "pm.test('Success envelope (success=true, data)', () => { const b = pm.response.json(); pm.expect(b.success).to.eql(true); pm.expect(b).to.have.property('data'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/offline/status"
+          }
+        },
+        {
+          "name": "Navigation deep link",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Response time < 3000 ms', () => pm.expect(pm.response.responseTime).to.be.below(3000));",
+                  "pm.test('Success envelope (success=true, data)', () => { const b = pm.response.json(); pm.expect(b.success).to.eql(true); pm.expect(b).to.have.property('data'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/navigation/deep-link",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"origin_lat\": 23.773,\n  \"origin_lng\": 90.4254,\n  \"destination_lat\": 23.7925,\n  \"destination_lng\": 90.4078,\n  \"waypoints\": [\n    {\n      \"lat\": 23.7806,\n      \"lng\": 90.4193\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Pool detail: invalid id",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 400', () => pm.response.to.have.status(400));",
+                  "pm.test('Response time < 3000 ms', () => pm.expect(pm.response.responseTime).to.be.below(3000));",
+                  "pm.test('Error envelope (success=false, error.code)', () => { const b = pm.response.json(); pm.expect(b.success).to.eql(false); pm.expect(b.error.code).to.be.a('string'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/pools/not-a-uuid"
+          }
+        },
+        {
+          "name": "Pool detail: unknown id",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 404', () => pm.response.to.have.status(404));",
+                  "pm.test('Response time < 3000 ms', () => pm.expect(pm.response.responseTime).to.be.below(3000));",
+                  "pm.test('Error envelope (success=false, error.code)', () => { const b = pm.response.json(); pm.expect(b.success).to.eql(false); pm.expect(b.error.code).to.be.a('string'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/pools/00000000-0000-4000-8000-000000000000"
+          }
+        },
+        {
+          "name": "Logout",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Response time < 3000 ms', () => pm.expect(pm.response.responseTime).to.be.below(3000));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/auth/logout"
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Google Maps Platform",
+      "item": [
+        {
+          "name": "Routes API: computeRoutes (Directions)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let b = {}; try { b = pm.response.json(); } catch (e) {}",
+                  "const status = b.status || (b.error && b.error.status) || 'OK';",
+                  "const msg = b.error_message || (b.error && b.error.message) || '';",
+                  "console.log('google:', pm.response.code, status, msg.slice(0, 160));",
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Route has a road polyline', () => pm.expect(b.routes[0].polyline.encodedPolyline).to.be.a('string'));",
+                  "pm.test('Distance and duration returned', () => { pm.expect(b.routes[0].distanceMeters).to.be.above(0); pm.expect(b.routes[0].duration).to.match(/s$/); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Goog-Api-Key",
+                "value": "{{google_api_key}}"
+              },
+              {
+                "key": "X-Goog-FieldMask",
+                "value": "routes.distanceMeters,routes.duration,routes.polyline.encodedPolyline"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "https://routes.googleapis.com/directions/v2:computeRoutes",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"origin\": {\n    \"location\": {\n      \"latLng\": {\n        \"latitude\": 23.773,\n        \"longitude\": 90.4254\n      }\n    }\n  },\n  \"destination\": {\n    \"location\": {\n      \"latLng\": {\n        \"latitude\": 23.7925,\n        \"longitude\": 90.4078\n      }\n    }\n  },\n  \"intermediates\": [\n    {\n      \"location\": {\n        \"latLng\": {\n          \"latitude\": 23.7806,\n          \"longitude\": 90.4193\n        }\n      }\n    }\n  ],\n  \"travelMode\": \"DRIVE\",\n  \"routingPreference\": \"TRAFFIC_AWARE_OPTIMAL\",\n  \"polylineQuality\": \"OVERVIEW\",\n  \"languageCode\": \"en\",\n  \"units\": \"METRIC\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Routes API: computeRouteMatrix",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let b = {}; try { b = pm.response.json(); } catch (e) {}",
+                  "const status = b.status || (b.error && b.error.status) || 'OK';",
+                  "const msg = b.error_message || (b.error && b.error.message) || '';",
+                  "console.log('google:', pm.response.code, status, msg.slice(0, 160));",
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Matrix has 4 elements', () => pm.expect(b).to.be.an('array').with.lengthOf(4));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Goog-Api-Key",
+                "value": "{{google_api_key}}"
+              },
+              {
+                "key": "X-Goog-FieldMask",
+                "value": "originIndex,destinationIndex,status,condition,distanceMeters,duration"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "https://routes.googleapis.com/distanceMatrix/v2:computeRouteMatrix",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"origins\": [\n    {\n      \"waypoint\": {\n        \"location\": {\n          \"latLng\": {\n            \"latitude\": 23.773,\n            \"longitude\": 90.4254\n          }\n        }\n      }\n    },\n    {\n      \"waypoint\": {\n        \"location\": {\n          \"latLng\": {\n            \"latitude\": 23.7806,\n            \"longitude\": 90.4193\n          }\n        }\n      }\n    }\n  ],\n  \"destinations\": [\n    {\n      \"waypoint\": {\n        \"location\": {\n          \"latLng\": {\n            \"latitude\": 23.7925,\n            \"longitude\": 90.4078\n          }\n        }\n      }\n    },\n    {\n      \"waypoint\": {\n        \"location\": {\n          \"latLng\": {\n            \"latitude\": 23.7806,\n            \"longitude\": 90.4193\n          }\n        }\n      }\n    }\n  ],\n  \"travelMode\": \"DRIVE\",\n  \"routingPreference\": \"TRAFFIC_AWARE_OPTIMAL\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Directions API (legacy)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let b = {}; try { b = pm.response.json(); } catch (e) {}",
+                  "const status = b.status || (b.error && b.error.status) || 'OK';",
+                  "const msg = b.error_message || (b.error && b.error.message) || '';",
+                  "console.log('google:', pm.response.code, status, msg.slice(0, 160));",
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Directions status is OK', () => pm.expect(b.status).to.eql('OK'));",
+                  "pm.test('Overview polyline returned', () => pm.expect(b.routes[0].overview_polyline.points).to.be.a('string'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "https://maps.googleapis.com/maps/api/directions/json?origin=23.773,90.4254&destination=23.7925,90.4078&waypoints=23.7806,90.4193&departure_time=now&key={{google_api_key}}"
+          }
+        },
+        {
+          "name": "Places API (New): autocomplete",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let b = {}; try { b = pm.response.json(); } catch (e) {}",
+                  "const status = b.status || (b.error && b.error.status) || 'OK';",
+                  "const msg = b.error_message || (b.error && b.error.message) || '';",
+                  "console.log('google:', pm.response.code, status, msg.slice(0, 160));",
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Suggestions returned', () => pm.expect(b.suggestions).to.be.an('array').that.is.not.empty);",
+                  "if (b.suggestions && b.suggestions[0]) pm.environment.set('place_id', b.suggestions[0].placePrediction.placeId);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Goog-Api-Key",
+                "value": "{{google_api_key}}"
+              },
+              {
+                "key": "X-Goog-FieldMask",
+                "value": "suggestions.placePrediction.placeId,suggestions.placePrediction.structuredFormat"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "https://places.googleapis.com/v1/places:autocomplete",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"input\": \"Gulshan 2\",\n  \"includedRegionCodes\": [\n    \"bd\"\n  ],\n  \"locationBias\": {\n    \"circle\": {\n      \"center\": {\n        \"latitude\": 23.773,\n        \"longitude\": 90.4254\n      },\n      \"radius\": 20000\n    }\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Places API (New): place location",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let b = {}; try { b = pm.response.json(); } catch (e) {}",
+                  "const status = b.status || (b.error && b.error.status) || 'OK';",
+                  "const msg = b.error_message || (b.error && b.error.message) || '';",
+                  "console.log('google:', pm.response.code, status, msg.slice(0, 160));",
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Location returned', () => pm.expect(b.location.latitude).to.be.a('number'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Goog-Api-Key",
+                "value": "{{google_api_key}}"
+              },
+              {
+                "key": "X-Goog-FieldMask",
+                "value": "location"
+              }
+            ],
+            "url": "https://places.googleapis.com/v1/places/{{place_id}}"
+          }
+        },
+        {
+          "name": "Geocoding API: reverse geocode",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "let b = {}; try { b = pm.response.json(); } catch (e) {}",
+                  "const status = b.status || (b.error && b.error.status) || 'OK';",
+                  "const msg = b.error_message || (b.error && b.error.message) || '';",
+                  "console.log('google:', pm.response.code, status, msg.slice(0, 160));",
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Geocode status is OK', () => pm.expect(b.status).to.eql('OK'));",
+                  "pm.test('Formatted address returned', () => pm.expect(b.results[0].formatted_address).to.be.a('string'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "https://maps.googleapis.com/maps/api/geocode/json?latlng=23.773,90.4254&key={{google_api_key}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. Server Map & Route Endpoints",
+      "item": [
+        {
+          "name": "Login (test rider)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "const s = (b.data && (b.data.session || b.data)) || {};",
+                  "pm.test('Access token returned', () => pm.expect(s.access_token).to.be.a('string'));",
+                  "if (s.access_token) pm.environment.set('access_token', s.access_token);",
+                  "if (s.refresh_token) pm.environment.set('refresh_token', s.refresh_token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{test_email}}\",\n  \"password\": \"{{test_password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Place suggestions: \"Gulshan\"",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Response time < 3000 ms', () => pm.expect(pm.response.responseTime).to.be.below(3000));",
+                  "pm.test('Success envelope (success=true, data)', () => { const b = pm.response.json(); pm.expect(b.success).to.eql(true); pm.expect(b).to.have.property('data'); });",
+                  "const d = pm.response.json().data; console.log('suggestions:', JSON.stringify(d).slice(0, 300));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/maps/suggestions?q=Gulshan&lat=23.773&lng=90.4254"
+          }
+        },
+        {
+          "name": "Reverse address lookup",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Response time < 3000 ms', () => pm.expect(pm.response.responseTime).to.be.below(3000));",
+                  "pm.test('Success envelope (success=true, data)', () => { const b = pm.response.json(); pm.expect(b.success).to.eql(true); pm.expect(b).to.have.property('data'); });",
+                  "console.log('address:', JSON.stringify(pm.response.json().data).slice(0, 300));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/maps/address?lat=23.773&lng=90.4254"
+          }
+        },
+        {
+          "name": "Reverse address: latitude out of range",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 400', () => pm.response.to.have.status(400));",
+                  "pm.test('Response time < 3000 ms', () => pm.expect(pm.response.responseTime).to.be.below(3000));",
+                  "pm.test('Error envelope (success=false, error.code)', () => { const b = pm.response.json(); pm.expect(b.success).to.eql(false); pm.expect(b.error.code).to.be.a('string'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/maps/address?lat=123&lng=90.4"
+          }
+        },
+        {
+          "name": "Ride estimate: Dhanmondi to Gulshan",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Response time < 3000 ms', () => pm.expect(pm.response.responseTime).to.be.below(3000));",
+                  "pm.test('Success envelope (success=true, data)', () => { const b = pm.response.json(); pm.expect(b.success).to.eql(true); pm.expect(b).to.have.property('data'); });",
+                  "const e = pm.response.json().data; pm.test('Distance and fare estimated', () => { pm.expect(e.estimate.distanceKm).to.be.above(0); pm.expect(e.estimate.estimatedFare).to.be.above(0); });",
+                  "console.log('road route returned:', e.route !== null);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/rides/estimate?pickup_lat=23.7561&pickup_lng=90.3750&dropoff_lat=23.7925&dropoff_lng=90.4078&vehicle_type=CNG"
+          }
+        },
+        {
+          "name": "Logout",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Response time < 3000 ms', () => pm.expect(pm.response.responseTime).to.be.below(3000));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/auth/logout"
+          }
+        }
+      ]
+    }
+  ]
+}

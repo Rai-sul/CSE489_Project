@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1480 960" width="1480" height="960" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="hs" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#374151"/></marker>
+    <marker id="ho" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10" fill="none" stroke="#059669" stroke-width="1.5"/></marker>
+  </defs>
+  <rect width="1480" height="960" fill="#ffffff"/>
+  <rect x="120" y="60" width="320" height="120" fill="#ffffff"/>
+  <rect x="120" y="60" width="320" height="28" fill="#eff6ff"/>
+  <path d="M120,88 h320" stroke="#2563eb" stroke-width="1"/>
+  <rect x="120" y="60" width="320" height="120" fill="none" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="136" y="80" font-size="14" font-weight="700" fill="#111827">CarPoolApp · rider app</text>
+  <text x="136" y="108" font-size="12" fill="#111827">Expo 54 · React Native 0.81 · Android</text>
+  <text x="136" y="128" font-size="12" fill="#111827">Expo Router · Zustand · NativeWind</text>
+  <text x="136" y="148" font-size="12" fill="#111827">react-native-maps (Google provider)</text>
+  <text x="136" y="168" font-size="12" fill="#6b7280">car glides on Realtime positions</text>
+  <rect x="520" y="60" width="320" height="120" fill="#ffffff"/>
+  <rect x="520" y="60" width="320" height="28" fill="#fffbeb"/>
+  <path d="M520,88 h320" stroke="#b45309" stroke-width="1"/>
+  <rect x="520" y="60" width="320" height="120" fill="none" stroke="#b45309" stroke-width="1.6"/>
+  <text x="536" y="80" font-size="14" font-weight="700" fill="#111827">DriverApp · driver app</text>
+  <text x="536" y="108" font-size="12" fill="#111827">Expo 54 · React Native 0.81 · Android</text>
+  <text x="536" y="128" font-size="12" fill="#111827">foreground-service location task</text>
+  <text x="536" y="148" font-size="12" fill="#111827">numbered stop pins, no route line</text>
+  <text x="536" y="168" font-size="12" fill="#6b7280">navigation handed to Google Maps</text>
+  <rect x="920" y="88" width="180" height="64" fill="#f3f4f6"/>
+  <rect x="920" y="88" width="180" height="64" fill="none" stroke="#6b7280" stroke-width="1.4"/>
+  <text x="1010" y="114" font-size="13" font-weight="700" fill="#111827" text-anchor="middle">Google Maps app</text>
+  <text x="1010" y="134" font-size="11" fill="#6b7280" text-anchor="middle">turn-by-turn on the phone</text>
+  <path d="M840,120 L918,120" fill="none" stroke="#374151" stroke-width="1.4" marker-end="url(#hs)"/>
+  <text x="879" y="112" font-size="11" fill="#6b7280" text-anchor="middle">deep link</text>
+  <rect x="120" y="250" width="980" height="330" fill="#ffffff"/>
+  <rect x="120" y="250" width="980" height="30" fill="#f3f4f6"/>
+  <path d="M120,280 h980" stroke="#374151" stroke-width="1"/>
+  <rect x="120" y="250" width="980" height="330" fill="none" stroke="#374151" stroke-width="1.6"/>
+  <text x="136" y="271" font-size="14" font-weight="700" fill="#111827">RidePool API · Node 20 · TypeScript · Express 5</text>
+  <rect x="140" y="294" width="940" height="36" fill="#ffffff"/>
+  <rect x="140" y="294" width="940" height="36" fill="none" stroke="#9ca3af" stroke-width="1.4"/>
+  <text x="156" y="317" font-size="12" font-weight="700" fill="#111827">Middleware</text>
+  <text x="246" y="317" font-size="11.5" fill="#374151">security headers · input sanitizer · rate limits · token check · strict check on money &amp; account routes</text>
+  <rect x="140" y="350" width="160" height="70" fill="#ffffff"/>
+  <rect x="140" y="350" width="160" height="70" fill="none" stroke="#9ca3af" stroke-width="1.4"/>
+  <text x="220" y="378" font-size="13" font-weight="700" fill="#111827" text-anchor="middle">Routes</text>
+  <text x="220" y="398" font-size="11" fill="#6b7280" text-anchor="middle">17 files · /api/*</text>
+  <rect x="330" y="350" width="160" height="70" fill="#ffffff"/>
+  <rect x="330" y="350" width="160" height="70" fill="none" stroke="#9ca3af" stroke-width="1.4"/>
+  <text x="410" y="378" font-size="13" font-weight="700" fill="#111827" text-anchor="middle">Controllers</text>
+  <text x="410" y="398" font-size="11" fill="#6b7280" text-anchor="middle">validate · respond</text>
+  <path d="M300,385 L328,385" fill="none" stroke="#374151" stroke-width="1.4" marker-end="url(#hs)"/>
+  <path d="M490,385 L518,385" fill="none" stroke="#374151" stroke-width="1.4" marker-end="url(#hs)"/>
+  <rect x="520" y="350" width="560" height="210" fill="#ffffff"/>
+  <rect x="520" y="350" width="560" height="26" fill="#f9fafb"/>
+  <path d="M520,376 h560" stroke="#9ca3af" stroke-width="1"/>
+  <rect x="520" y="350" width="560" height="210" fill="none" stroke="#9ca3af" stroke-width="1.4"/>
+  <text x="536" y="368" font-size="13" font-weight="700" fill="#111827">Services</text>
+  <text x="536" y="398" font-size="12" fill="#111827">Pool matching</text>
+  <text x="536" y="420" font-size="12" fill="#111827">Stop-order engine</text>
+  <text x="536" y="442" font-size="12" fill="#111827">Road-time client (OSRM)</text>
+  <text x="536" y="464" font-size="12" fill="#111827">Traffic check (Google)</text>
+  <text x="536" y="486" font-size="12" fill="#111827">Place search &amp; quota</text>
+  <text x="536" y="508" font-size="12" fill="#111827">Stored route &amp; navigation</text>
+  <text x="812" y="398" font-size="12" fill="#111827">Fare · wallet · promo · penalty</text>
+  <text x="812" y="420" font-size="12" fill="#111827">Advance booking &amp; dispatch</text>
+  <text x="812" y="442" font-size="12" fill="#111827">Advance scheduler</text>
+  <text x="812" y="464" font-size="12" fill="#111827">Notifications &amp; push</text>
+  <text x="812" y="486" font-size="12" fill="#111827">Priyo Sathi · audit · analytics</text>
+  <text x="812" y="508" font-size="12" fill="#111827">Messaging · offline sync</text>
+  <rect x="140" y="450" width="350" height="110" fill="#ffffff"/>
+  <rect x="140" y="450" width="350" height="110" fill="none" stroke="#9ca3af" stroke-width="1.4"/>
+  <text x="156" y="474" font-size="13" font-weight="700" fill="#111827">Cache</text>
+  <text x="156" y="498" font-size="12" fill="#111827">Redis, or an in-memory cache</text>
+  <text x="156" y="518" font-size="12" fill="#111827">in MVP mode</text>
+  <text x="156" y="538" font-size="12" fill="#6b7280">road-time tables · Google results</text>
+  <path d="M518,505 L492,505" fill="none" stroke="#374151" stroke-width="1.4" marker-end="url(#hs)" marker-start="url(#hs)"/>
+  <rect x="1180" y="350" width="220" height="50" fill="#f3f4f6"/>
+  <rect x="1180" y="350" width="220" height="50" fill="none" stroke="#6b7280" stroke-width="1.4"/>
+  <text x="1290" y="370" font-size="13" font-weight="700" fill="#111827" text-anchor="middle">OSRM routing server</text>
+  <text x="1290" y="388" font-size="11" fill="#6b7280" text-anchor="middle">road time &amp; distance tables</text>
+  <rect x="1180" y="408" width="220" height="62" fill="#f3f4f6"/>
+  <rect x="1180" y="408" width="220" height="62" fill="none" stroke="#6b7280" stroke-width="1.4"/>
+  <text x="1290" y="428" font-size="13" font-weight="700" fill="#111827" text-anchor="middle">Google Maps Platform</text>
+  <text x="1290" y="445" font-size="11" fill="#6b7280" text-anchor="middle">Places API (New)</text>
+  <text x="1290" y="461" font-size="11" fill="#6b7280" text-anchor="middle">Routes API (traffic check)</text>
+  <rect x="1180" y="478" width="220" height="50" fill="#f3f4f6"/>
+  <rect x="1180" y="478" width="220" height="50" fill="none" stroke="#6b7280" stroke-width="1.4"/>
+  <text x="1290" y="498" font-size="13" font-weight="700" fill="#111827" text-anchor="middle">Firebase Cloud Messaging</text>
+  <text x="1290" y="516" font-size="11" fill="#6b7280" text-anchor="middle">push to both apps</text>
+  <rect x="1180" y="536" width="220" height="50" fill="#ffffff"/>
+  <rect x="1180" y="536" width="220" height="50" fill="none" stroke="#6b7280" stroke-width="1.4" stroke-dasharray="6 4"/>
+  <text x="1290" y="556" font-size="13" font-weight="700" fill="#111827" text-anchor="middle">Payment gateway</text>
+  <text x="1290" y="574" font-size="11" fill="#6b7280" text-anchor="middle">bKash · SSLCommerz · placeholder</text>
+  <path d="M1080,375 L1178,375" fill="none" stroke="#374151" stroke-width="1.4" marker-end="url(#hs)"/>
+  <path d="M1080,439 L1178,439" fill="none" stroke="#374151" stroke-width="1.4" marker-end="url(#hs)"/>
+  <path d="M1080,503 L1178,503" fill="none" stroke="#374151" stroke-width="1.4" marker-end="url(#hs)"/>
+  <path d="M1080,548 L1178,548" fill="none" stroke="#374151" stroke-width="1.4" stroke-dasharray="7 5" marker-end="url(#hs)"/>
+  <rect x="120" y="640" width="980" height="240" fill="#ffffff"/>
+  <rect x="120" y="640" width="980" height="30" fill="#d1fae5"/>
+  <path d="M120,670 h980" stroke="#059669" stroke-width="1"/>
+  <rect x="120" y="640" width="980" height="240" fill="none" stroke="#059669" stroke-width="1.6"/>
+  <text x="136" y="661" font-size="14" font-weight="700" fill="#111827">Supabase</text>
+  <text x="222" y="661" font-size="12" fill="#6b7280">managed PostgreSQL · Auth · Realtime</text>
+  <rect x="140" y="684" width="240" height="176" fill="#ffffff"/>
+  <rect x="140" y="684" width="240" height="176" fill="none" stroke="#9ca3af" stroke-width="1.4"/>
+  <text x="156" y="706" font-size="13" font-weight="700" fill="#111827">Auth</text>
+  <text x="156" y="730" font-size="12" fill="#111827">sign-in, refresh, OTP via the API</text>
+  <text x="156" y="750" font-size="12" fill="#111827">JWT signing keys (JWKS)</text>
+  <text x="156" y="770" font-size="12" fill="#6b7280">one auth client per sign-in</text>
+  <rect x="400" y="684" width="400" height="176" fill="#ffffff"/>
+  <rect x="400" y="684" width="400" height="176" fill="none" stroke="#9ca3af" stroke-width="1.4"/>
+  <text x="416" y="706" font-size="13" font-weight="700" fill="#111827">PostgreSQL + PostGIS</text>
+  <text x="416" y="730" font-size="12" fill="#111827">30 tables · row-level security · H3 indexes</text>
+  <text x="416" y="754" font-size="12" font-weight="700" fill="#6b7280">atomic database procedures for</text>
+  <text x="416" y="774" font-size="12" fill="#111827">joining and accepting pools</text>
+  <text x="416" y="794" font-size="12" fill="#111827">wallet debits</text>
+  <text x="416" y="814" font-size="12" fill="#111827">live location · stop progress</text>
+  <text x="416" y="834" font-size="12" fill="#111827">advance-booking assignment</text>
+  <rect x="820" y="684" width="260" height="176" fill="#ffffff"/>
+  <rect x="820" y="684" width="260" height="176" fill="none" stroke="#9ca3af" stroke-width="1.4"/>
+  <text x="836" y="706" font-size="13" font-weight="700" fill="#111827">Realtime</text>
+  <text x="836" y="730" font-size="12" fill="#111827">vehicle locations</text>
+  <text x="836" y="750" font-size="12" fill="#111827">pools &amp; members</text>
+  <text x="836" y="770" font-size="12" fill="#111827">chat messages</text>
+  <text x="836" y="794" font-size="11" fill="#6b7280">WebSocket to both apps</text>
+  <path d="M280,180 L280,248" fill="none" stroke="#374151" stroke-width="1.4" marker-end="url(#hs)"/>
+  <text x="290" y="220" font-size="11.5" fill="#374151">HTTPS REST · Bearer JWT</text>
+  <path d="M680,180 L680,248" fill="none" stroke="#374151" stroke-width="1.4" marker-end="url(#hs)"/>
+  <text x="670" y="220" font-size="11.5" fill="#374151" text-anchor="end">REST · GPS every ≤ 10 s</text>
+  <path d="M260,580 L260,682" fill="none" stroke="#374151" stroke-width="1.4" marker-end="url(#hs)"/>
+  <text x="270" y="616" font-size="11.5" fill="#374151">token verification</text>
+  <path d="M600,580 L600,682" fill="none" stroke="#374151" stroke-width="1.4" marker-end="url(#hs)"/>
+  <text x="610" y="616" font-size="11.5" fill="#374151">SQL queries · database procedures</text>
+  <path d="M1080,772 L1440,772 L1440,40 L220,40 L220,58" fill="none" stroke="#059669" stroke-width="1.4" stroke-dasharray="7 5" marker-end="url(#ho)"/>
+  <path d="M1440,210 L760,210 L760,182" fill="none" stroke="#059669" stroke-width="1.4" stroke-dasharray="7 5" marker-end="url(#ho)"/>
+  <circle cx="1440" cy="210" r="3.5" fill="#059669"/>
+  <text x="830" y="32" font-size="11.5" fill="#059669" text-anchor="middle">Supabase Realtime (WebSocket): driver position · pool · chat</text>
+  <text x="1000" y="204" font-size="11.5" fill="#059669" text-anchor="middle">Realtime: pool updates</text>
+  <path d="M130,920 L172,920" fill="none" stroke="#374151" stroke-width="1.4" marker-end="url(#hs)"/>
+  <text x="180" y="924" font-size="11.5" fill="#374151">request / call</text>
+  <path d="M300,920 L342,920" fill="none" stroke="#059669" stroke-width="1.4" stroke-dasharray="7 5" marker-end="url(#ho)"/>
+  <text x="350" y="924" font-size="11.5" fill="#374151">Realtime push (async)</text>
+  <rect x="520" y="910" width="30" height="20" fill="#ffffff"/>
+  <rect x="520" y="910" width="30" height="20" fill="none" stroke="#6b7280" stroke-width="1.4" stroke-dasharray="6 4"/>
+  <text x="558" y="924" font-size="11.5" fill="#374151">placeholder integration</text>
+  <text x="760" y="924" font-size="11.5" fill="#6b7280">blue = rider · amber = driver · green = data · grey = external</text>
+</svg>

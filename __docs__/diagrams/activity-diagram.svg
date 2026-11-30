@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 1720" width="1220" height="1720" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="e" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#374151"/>
+    </marker>
+  </defs>
+  <rect width="1220" height="1720" fill="#ffffff"/>
+
+  <!-- ================= swimlanes ================= -->
+  <rect x="40"  y="40" width="380" height="48" fill="#eff6ff"/>
+  <rect x="420" y="40" width="380" height="48" fill="#f3f4f6"/>
+  <rect x="800" y="40" width="380" height="48" fill="#fffbeb"/>
+  <g fill="none" stroke="#374151" stroke-width="1.5">
+    <rect x="40" y="40" width="1140" height="1660"/>
+    <path d="M40,88 L1180,88 M420,40 L420,1700 M800,40 L800,1700"/>
+  </g>
+  <g font-size="15" font-weight="700" fill="#111827" text-anchor="middle">
+    <text x="230"  y="70">Rider</text>
+    <text x="610"  y="70">RidePool System</text>
+    <text x="990"  y="70">Driver</text>
+  </g>
+
+  <!-- ================= edges ================= -->
+  <g stroke="#374151" stroke-width="1.3" fill="none" marker-end="url(#e)">
+    <path d="M230,142 L230,176"/>
+    <path d="M990,142 L990,176"/>
+    <path d="M230,224 L230,248 L610,248 L610,261"/>
+    <path d="M610,309 L610,332"/>
+    <path d="M610,388 L610,408"/>
+    <path d="M540,440 L490,440 L490,496"/>
+    <path d="M680,440 L740,440 L740,496"/>
+    <path d="M535,544 L535,615"/>
+    <path d="M600,645 L635,645"/>
+    <path d="M535,675 L535,710 L610,710 L610,721"/>
+    <path d="M610,769 L610,825 L850,825"/>
+    <path d="M990,224 L990,801"/>
+    <path d="M990,849 L990,875"/>
+    <path d="M990,935 L990,961"/>
+    <path d="M925,905 L880,905 L880,940 L610,940 L610,961"/>
+    <path d="M510,985 L442,985 L442,745 L480,745"/>
+    <path d="M990,1009 L990,1035 L610,1035 L610,1041"/>
+    <path d="M610,1089 L610,1110 L230,1110 L230,1116"/>
+    <path d="M230,1164 L230,1185 L990,1185 L990,1191"/>
+    <path d="M990,1239 L990,1266"/>
+    <path d="M990,1314 L990,1330 L610,1330 L610,1341"/>
+    <path d="M610,1389 L610,1405 L230,1405 L230,1416"/>
+    <path d="M230,1464 L230,1480 L610,1480 L610,1491"/>
+    <path d="M610,1539 L610,1556 L230,1556 L230,1566"/>
+    <path d="M610,1556 L990,1556 L990,1566"/>
+    <path d="M230,1614 L230,1635 L610,1635 L610,1646"/>
+  </g>
+  <g stroke="#374151" stroke-width="1.3" fill="none">
+    <path d="M705,544 L705,578 L535,578"/>
+    <path d="M715,673 L715,710 L610,710"/>
+    <path d="M990,1614 L990,1635 L610,1635"/>
+  </g>
+
+  <!-- ================= guards ================= -->
+  <g font-size="11.5" fill="#6b7280">
+    <text x="502" y="431">[yes]</text>
+    <text x="710" y="431">[no]</text>
+    <text x="617" y="637" text-anchor="middle">[yes]</text>
+    <text x="524" y="696" text-anchor="end">[no]</text>
+    <text x="1000" y="953">[yes]</text>
+    <text x="884" y="897">[no]</text>
+    <text x="1002" y="505">waiting for offers</text>
+    <text x="1002" y="521">GPS sent every &#8804; 10 s</text>
+    <text x="450" y="866">re-broadcast</text>
+  </g>
+
+  <!-- ================= rider nodes ================= -->
+  <circle cx="230" cy="130" r="12" fill="#111827"/>
+  <g fill="#eff6ff" stroke="#2563eb" stroke-width="1.5">
+    <rect x="90"  y="176"  width="280" height="48" rx="10"/>
+    <rect x="90"  y="1116" width="280" height="48" rx="10"/>
+    <rect x="95"  y="1416" width="270" height="48" rx="10"/>
+    <rect x="145" y="1566" width="170" height="48" rx="10"/>
+  </g>
+  <g font-size="13" fill="#111827" text-anchor="middle">
+    <text x="230" y="205">Enter pickup, destination &amp; time</text>
+    <text x="230" y="1145">Watch driver live on map</text>
+    <text x="230" y="1445">Pay fare &#8212; wallet or cash</text>
+    <text x="230" y="1595">Rate driver</text>
+  </g>
+
+  <!-- ================= driver nodes ================= -->
+  <circle cx="990" cy="130" r="12" fill="#111827"/>
+  <g fill="#fffbeb" stroke="#b45309" stroke-width="1.5">
+    <rect x="850" y="176"  width="280" height="48" rx="10"/>
+    <rect x="850" y="801"  width="280" height="48" rx="10"/>
+    <rect x="900" y="961"  width="180" height="48" rx="10"/>
+    <rect x="840" y="1191" width="300" height="48" rx="10"/>
+    <rect x="890" y="1266" width="200" height="48" rx="10"/>
+    <rect x="905" y="1566" width="170" height="48" rx="10"/>
+  </g>
+  <polygon points="990,875 1055,905 990,935 925,905" fill="#ffffff" stroke="#374151" stroke-width="1.5"/>
+  <g font-size="13" fill="#111827" text-anchor="middle">
+    <text x="990" y="205">Go online, share live location</text>
+    <text x="990" y="830">Receive offer &amp; review stops</text>
+    <text x="990" y="910">Accept?</text>
+    <text x="990" y="990">Accept pool</text>
+    <text x="990" y="1220">Pick up &amp; drop off in stored order</text>
+    <text x="990" y="1295">Complete ride</text>
+    <text x="990" y="1595">Rate riders</text>
+  </g>
+
+  <!-- ================= system nodes ================= -->
+  <g fill="#f9fafb" stroke="#374151" stroke-width="1.5">
+    <rect x="490" y="261"  width="240" height="48" rx="10"/>
+    <rect x="480" y="332"  width="260" height="56" rx="10"/>
+    <rect x="455" y="496"  width="160" height="48" rx="10"/>
+    <rect x="625" y="496"  width="160" height="48" rx="10"/>
+    <rect x="635" y="617"  width="160" height="56" rx="10"/>
+    <rect x="480" y="721"  width="260" height="48" rx="10"/>
+    <rect x="510" y="961"  width="200" height="48" rx="10"/>
+    <rect x="460" y="1041" width="300" height="48" rx="10"/>
+    <rect x="490" y="1341" width="240" height="48" rx="10"/>
+    <rect x="470" y="1491" width="280" height="48" rx="10"/>
+  </g>
+  <polygon points="610,408 680,440 610,472 540,440" fill="#ffffff" stroke="#374151" stroke-width="1.5"/>
+  <polygon points="535,615 600,645 535,675 470,645" fill="#ffffff" stroke="#374151" stroke-width="1.5"/>
+  <g font-size="13" fill="#111827" text-anchor="middle">
+    <text x="610" y="290">Shortlist pools by H3 trip line</text>
+    <text x="610" y="356">Order stops on OSRM road times</text>
+    <text x="610" y="373" font-size="11" fill="#6b7280">+ Google traffic check on finalists</text>
+    <text x="610" y="445">Matching pool?</text>
+    <text x="535" y="525">Join &amp; save stop order</text>
+    <text x="705" y="525">Create new pool</text>
+    <text x="535" y="650" font-size="12">Advance booking?</text>
+    <text x="715" y="640" font-size="11.5">Hold in SCHEDULED until</text>
+    <text x="715" y="656" font-size="11.5">pickup window opens</text>
+    <text x="610" y="750">Broadcast offer to nearby drivers</text>
+    <text x="610" y="990">Extend search window</text>
+    <text x="610" y="1070">Assign driver &amp; open pickup window</text>
+    <text x="610" y="1370">Split fare on OSRM route totals</text>
+    <text x="610" y="1520">Debit wallet &amp; credit earnings</text>
+  </g>
+
+  <!-- ================= final node ================= -->
+  <circle cx="610" cy="1660" r="14" fill="#ffffff" stroke="#111827" stroke-width="1.6"/>
+  <circle cx="610" cy="1660" r="8" fill="#111827"/>
+</svg>
