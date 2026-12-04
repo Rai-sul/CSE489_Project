@@ -1,21 +1,26 @@
-name: Expo Preview Build
+name: CarPoolApp CI Checks
 
 on:
   pull_request:
-    branches: [ master, develop ]
+    branches: [master, develop]
     paths:
       - 'Client/CarPoolApp/**'
+      - '.github/workflows/expo-preview.yml'
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
-  preview:
-    name: EAS Preview Build
+  validate:
+    name: Validate CarPoolApp
     runs-on: ubuntu-latest
-    if: github.event_name == 'pull_request'
-    
+
     defaults:
       run:
         working-directory: Client/CarPoolApp
-    
+
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -27,37 +32,11 @@ jobs:
           cache: 'npm'
           cache-dependency-path: Client/CarPoolApp/package-lock.json
 
-      - name: Setup Expo
-        uses: expo/expo-github-action@v8
-        with:
-          expo-version: latest
-          token: ${{ secrets.EXPO_TOKEN }}
-
       - name: Install dependencies
         run: npm ci
 
-      - name: Setup EAS
-        run: npm install -g eas-cli
+      - name: Validate Expo configuration
+        run: npx expo config --type public
 
-      - name: Create EAS Preview
-        run: |
-          echo "====To enable Expo Preview Builds:===="
-          echo "1. Create an Expo account: https://expo.dev"
-          echo "2. Run: eas build:configure"
-          echo "3. Generate EXPO_TOKEN: eas whoami && eas build:configure"
-          echo "4. Add EXPO_TOKEN to GitHub repository secrets"
-          echo ""
-          echo "5. Uncomment the command below:"
-          # eas build --platform android --profile preview --non-interactive
-
-      - name: Comment PR with QR Code
-        uses: actions/github-script@v7
-        if: always()
-        with:
-          script: |
-            github.rest.issues.createComment({
-              issue_number: context.issue.number,
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              body: '📱 **Expo Preview Build**\n\nOnce EAS is configured, the QR code for the Android build will appear here!'
-            })
+      - name: Check Expo dependencies and configuration
+        run: npx expo-doctor

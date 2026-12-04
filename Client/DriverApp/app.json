@@ -8,7 +8,9 @@
     "scheme": "driverapp",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
-    "platforms": ["android"],
+    "platforms": [
+      "android"
+    ],
     "android": {
       "package": "com.ridepool.driverapp",
       "adaptiveIcon": {
@@ -71,9 +73,9 @@
     "extra": {
       "router": {},
       "eas": {
-        "projectId": "18a3cbc7-1f0f-4b66-aedd-71c3fe2b899e"
+        "projectId": "626d60a6-0621-4013-8deb-a4a2f31a5200"
       }
     },
-    "owner": "raisuls-organization"
+    "owner": "rai_sul880"
   }
 }

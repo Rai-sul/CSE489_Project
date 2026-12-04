@@ -8,7 +8,9 @@
     "scheme": "carpoolapp",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
-    "platforms": ["android"],
+    "platforms": [
+      "android"
+    ],
     "android": {
       "package": "com.ridepool.carpoolapp",
       "adaptiveIcon": {
@@ -38,7 +40,9 @@
         "expo-build-properties",
         {
           "android": {
-            "extraMavenRepos": ["https://maven.google.com"]
+            "extraMavenRepos": [
+              "https://maven.google.com"
+            ]
           }
         }
       ],
@@ -70,9 +74,9 @@
     "extra": {
       "router": {},
       "eas": {
-        "projectId": "32279d0b-7627-4369-828f-384c9f22e66c"
+        "projectId": "3b3fef6b-3da0-444e-b153-01b52500c5de"
       }
     },
-    "owner": "raisuls-organization"
+    "owner": "rai_sul880"
   }
 }
